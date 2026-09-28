@@ -24,6 +24,26 @@ public:
 
     bool keyPressed(const juce::KeyPress& key) override;
 
+    void setScaleSequencerVisible(bool v)
+    {
+        if (scaleSequencerVisible != v)
+        {
+            scaleSequencerVisible = v;
+            scaleSequencer.setVisible(v);
+            resized();
+        }
+    }
+
+    void setKeyboardVisible(bool v)
+    {
+        if (keyboardVisible != v)
+        {
+            keyboardVisible = v;
+            virtualKeyboard.setVisible(v);
+            resized();
+        }
+    }
+
 private:
     MidiFluxAudioProcessor& audioProcessor;
     CustomLookAndFeel customLookAndFeel;

@@ -140,6 +140,17 @@ target_link_libraries(MidiFluxTests PRIVATE
 )
 target_include_directories(MidiFluxTests PRIVATE Source)
 
+# MidiFlux Screenshot Generation Utility
+add_executable(MidiFluxScreenshots EXCLUDE_FROM_ALL
+    Tools/GenerateMidiFluxScreenshots.cpp
+)
+target_link_libraries(MidiFluxScreenshots PRIVATE
+    MidiFlux
+    juce::juce_gui_extra
+)
+target_compile_definitions(MidiFluxScreenshots PRIVATE JUCE_MODAL_LOOPS_PERMITTED=1)
+target_include_directories(MidiFluxScreenshots PRIVATE Source)
+
 # ==============================================================================
 # CrossMod Synthesizer (VST3, Standalone, CLAP)
 # ==============================================================================
@@ -236,6 +247,17 @@ target_link_libraries(CrossModTests PRIVATE
     juce::juce_core
 )
 target_include_directories(CrossModTests PRIVATE Source Source/CrossMod)
+
+# CrossMod Screenshot Generation Utility
+add_executable(CrossModScreenshots EXCLUDE_FROM_ALL
+    Tools/GenerateCrossModScreenshots.cpp
+)
+target_link_libraries(CrossModScreenshots PRIVATE
+    CrossMod
+    juce::juce_gui_extra
+)
+target_compile_definitions(CrossModScreenshots PRIVATE JUCE_MODAL_LOOPS_PERMITTED=1)
+target_include_directories(CrossModScreenshots PRIVATE Source Source/CrossMod)
 
 # ==============================================================================
 # TransientSplit Audio Effect (VST3, Standalone, CLAP)
@@ -384,6 +406,17 @@ target_link_libraries(OmniSplitTests PRIVATE
     juce::juce_dsp
 )
 target_include_directories(OmniSplitTests PRIVATE Source Source/TransientSplit)
+
+# OmniSplit Screenshot Generation Utility
+add_executable(OmniSplitScreenshots EXCLUDE_FROM_ALL
+    Tools/GenerateOmniSplitScreenshots.cpp
+)
+target_link_libraries(OmniSplitScreenshots PRIVATE
+    OmniSplit
+    juce::juce_gui_extra
+)
+target_compile_definitions(OmniSplitScreenshots PRIVATE JUCE_MODAL_LOOPS_PERMITTED=1)
+target_include_directories(OmniSplitScreenshots PRIVATE Source Source/TransientSplit)
 
 
 

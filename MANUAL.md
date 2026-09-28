@@ -25,9 +25,13 @@
 
 ## 1. Introduction & Philosophy
 
+<p align="center">
+  <img src="docs/images/crossmod_full.png" alt="CrossMod Full Synthesizer Interface" width="100%">
+</p>
+
 **CrossMod** is an analog-inspired, cross-modulation synthesizer designed by **mtyas**. Rather than relying on static wave-tables or sample playback, CrossMod treats its oscillators and voice stages as dynamic, coupled physical and mathematical systems. 
 
-With **2x sub-sample oversampling**, **PolyBLEP anti-aliasing**, **zero-latency topology-preserving state-variable filtering**, and **5 distinct cross-modulation algorithms**, CrossMod spans an immense sonic continuum: from ultra-clean 80s FM EPianos and glassy bells to screaming cybernetic leads, organic acoustic soundboard simulations, and evolving generative drones.
+From the crystalline shimmer of **"Galactic Bell Matrix"** and the muscular, ripping bite of **"Cybernetic Lead"** to the organic resonance of **"Coupled Harmonic String"** and the opulent spread of **"Lush Vintage Brass"**, CrossMod spans an immense sonic continuum. With **2x sub-sample oversampling**, **PolyBLEP anti-aliasing**, **zero-latency topology-preserving state-variable filtering**, and **5 distinct cross-modulation algorithms**, CrossMod offers deep expressive agility for producers, composers, and sound designers.
 
 ---
 
@@ -75,6 +79,10 @@ graph TD
 
 ## 4. Oscillator Core, Waveforms & 3rd Sub Oscillator
 
+<p align="center">
+  <img src="docs/images/crossmod_oscillators_crossmod.png" alt="Oscillator & Cross-Mod Core" width="80%">
+</p>
+
 ### Oscillator 1 (Left Channel Default)
 * **Waveform**: Select between **Sine**, **Triangle**, **Saw**, or **Square**. All shapes feature bandlimited **PolyBLEP anti-aliasing** to eliminate high-frequency aliasing clicks.
 * **Coarse Tune**: Pitch offset in semitones ($-36\text{ st}$ to $+36\text{ st}$).
@@ -114,6 +122,10 @@ CrossMod provides bidirectional modulation where Osc 1 can modulate Osc 2 and Os
 
 ## 6. Real-Time Lissajous CRT Oscilloscope
 
+<p align="center">
+  <img src="docs/images/crossmod_vectorscope.png" alt="CRT Lissajous Phase Vectorscope" width="45%">
+</p>
+
 Positioned between the cross-mod knobs, the custom CRT reticle oscilloscope provides pure 2D Lissajous phase monitoring:
 
 1. **X-MOD LISSAJOUS**: Visualizes the internal 2D orbital trajectory between Oscillator 1 ($X$) and Oscillator 2 ($Y$), revealing harmonic ratios, phase locks, and cross-mod deformation.
@@ -123,6 +135,10 @@ Positioned between the cross-mod knobs, the custom CRT reticle oscilloscope prov
 ---
 
 ## 7. Resonant Filter Section (VCF) & Exact 1V/Oct Key Tracking
+
+<p align="center">
+  <img src="docs/images/crossmod_filter_vca.png" alt="Resonant VCF & Master VCA" width="60%">
+</p>
 
 CrossMod features a zero-delay Topology-Preserving Transform (TPT) State Variable Filter:
 * **Filter Topologies**: **Lowpass 24dB/oct (4-pole cascade)**, **Lowpass 12dB/oct (2-pole)**, **Bandpass 12dB/oct**, and **Highpass 12dB/oct**.
@@ -142,6 +158,10 @@ CrossMod features a zero-delay Topology-Preserving Transform (TPT) State Variabl
 ---
 
 ## 9. Voice Modes (7 Topologies) & Dual Independent Glide
+
+<p align="center">
+  <img src="docs/images/crossmod_voice_lfo_envelopes.png" alt="Voice Modes, Dual LFOs, Envelopes" width="85%">
+</p>
 
 The **VOICE & GLIDE** section unifies voice management into a single dropdown:
 
@@ -174,6 +194,10 @@ The **VOICE & GLIDE** section unifies voice management into a single dropdown:
 
 ## 11. 8-Slot Modulation Matrix & Tuned LFO Tracking
 
+<p align="center">
+  <img src="docs/images/crossmod_mod_matrix.png" alt="8-Slot Modulation Matrix" width="85%">
+</p>
+
 Connect any of the **10 modulation sources** to **25 modulation destinations**:
 
 ### Modulation Sources:
@@ -186,6 +210,10 @@ Connect any of the **10 modulation sources** to **25 modulation destinations**:
 ---
 
 ## 12. Studio Multi-Effects Chain (Order Reconfigurable)
+
+<p align="center">
+  <img src="docs/images/crossmod_studio_fx.png" alt="Studio Multi-FX Section" width="85%">
+</p>
 
 CrossMod includes a three-stage effects processor with **4 selectable routing orders**:
 * `MOD > DLY > RVB` (Classic Studio)
@@ -253,6 +281,23 @@ CrossMod includes 11 factory presets crafted by **mtyas**:
 * **Mod Matrix Slot 0**: `Key Track` $\to$ `LFO 1 Rate` (Amount = +0.50) -> *Now LFO 1 is in perfect 1V/Oct keyboard tune!*
 * **Mod Matrix Slot 1**: `LFO 1` $\to$ `Filter Cutoff` (Amount = +0.60)
 * **Filter**: Cutoff = 600 Hz, Resonance = 0.75, Drive = 0.50
+
+---
+
+## 15.5 Studio Ecosystem & Cross-Routing Recipes
+
+CrossMod is part of the **MTYAS Audio Suite** and is designed to interface directly with sister plugins:
+
+### 🎹 Recipe A: Generative Voice Coupling (MidiFlux $\to$ CrossMod)
+* **Concept**: CrossMod's polyphonic coupling topologies (*Root Driver*, *Cyclic Ring*, *Sympathetic All*) dynamically recalculate based on the exact timing and velocity of active voices.
+* **Routing**: Feed **MidiFlux** into CrossMod. In MidiFlux, activate the **Scale Progression Sequencer** and the **Humanizer** block with $\pm 10\text{ms}$ time jitter and velocity dynamics.
+* **Result**: Instead of static repetition, the humanized micro-variations trigger varying voice-modulation phase states, yielding an organic acoustic response that continually evolves.
+
+### ✂️ Recipe B: Extreme Screaming Leads with Clean Sub (CrossMod $\to$ OmniSplit)
+* **Concept**: High-intensity Through-Zero FM (TZFM) generates rich high-frequency harmonic spray, but heavy processing can smear the low end.
+* **Routing**: Route CrossMod into **OmniSplit**. In OmniSplit, engage the **Transient Splitter**:
+  * Apply a wavefolder or bitcrusher to the **Attack Transient** stream for razor-sharp mix cut.
+  * Keep the **Sustain Sub** stream completely clean and centered, locking the $-2\text{ Oct}$ sub-oscillator in phase.
 
 ---
 
