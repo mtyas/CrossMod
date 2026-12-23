@@ -45,7 +45,7 @@ Paired with a self-oscillating 24dB ladder filter, reorderable studio effects, a
 | ![CRT Vectorscope](docs/images/crossmod_vectorscope.png) | ![Voice, LFOs & Envelopes](docs/images/crossmod_voice_lfo_envelopes.png) |
 | *Real-time stereo phase-orbit visualization with authentic cathode-ray phosphor glow and $2.8\times$ analog sensitivity boost.* | *7 voice coupling topologies, dual tempo-synced audio-rate LFOs (up to 2 kHz), and dedicated Amp, Filter, and Mod ADSR envelopes.* |
 
-| 8-Slot Live Modulation Matrix | Studio Multi-FX Section (Reorderable) |
+| 16-Slot Live Modulation Matrix | Studio Multi-FX Section (Reorderable) |
 | :---: | :---: |
 | ![Modulation Matrix](docs/images/crossmod_mod_matrix.png) | ![Studio Multi-FX](docs/images/crossmod_studio_fx.png) |
 | *8 universal modulation routes with bipolar depth scaling and 0% idle CPU overhead via active-slot caching.* | *Stereo Chorus/Flanger/Phaser, Hermite tape delay with zero-discontinuity flutter, and 4-mode algorithmic reverb.* |
@@ -154,7 +154,7 @@ CrossMod is built with modern, mission-critical audio development practices:
 - **Zero-Allocation Audio Thread**: 100% lock-free, allocation-free DSP loop ensures rock-solid audio performance and zero buffer underrun clicks at ultra-low buffer sizes (32 samples).
 - **PolyBLEP Bandlimited Oscillators**: Analytical polynomial bandlimited step anti-aliasing suppresses digital nyquist reflection artifacts across high registers.
 - **$C^2$ Soft Saturation**: Internal non-linear states utilize continuous rational hyperbolic tangent saturation (`fast_tanh`) to prevent digital harshness.
-- **Dynamic Matrix Caching**: The 8-slot modulation matrix dynamically bypasses unused slots for zero idle CPU overhead.
+- **Dynamic Matrix Caching**: The 16-slot modulation matrix dynamically bypasses unused slots for zero idle CPU overhead.
 
 ### Building from Source
 

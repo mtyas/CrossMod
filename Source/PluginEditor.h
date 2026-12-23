@@ -55,6 +55,8 @@ private:
 
     RackComponent rack;
     MidiMonitorComponent midiMonitor;
+    MidiDragTile midiDragTile;
+    juce::TooltipWindow tooltips{ this, 600 };
     VirtualKeyboardComponent virtualKeyboard;
     bool keyboardVisible = true;
 

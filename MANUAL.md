@@ -14,7 +14,7 @@
 8. [VCA, Warmth Saturation & Stereo Imaging](#8-vca-warmth-saturation--stereo-imaging)
 9. [Voice Modes (7 Topologies) & Dual Independent Glide](#9-voice-modes-7-topologies--dual-independent-glide)
 10. [Audio-Rate LFOs & ADSR Envelopes](#10-audio-rate-lfos--adsr-envelopes)
-11. [8-Slot Modulation Matrix & Tuned LFO Tracking](#11-8-slot-modulation-matrix--tuned-lfo-tracking)
+11. [16-Slot Modulation Matrix & Tuned LFO Tracking](#11-16-slot-modulation-matrix--tuned-lfo-tracking)
 12. [Studio Multi-Effects Chain (Order Reconfigurable)](#12-studio-multi-effects-chain-order-reconfigurable)
 13. [Preset Management & 11 Factory Presets](#13-preset-management--11-factory-presets)
 14. [MIDI Learn & Hardware Controller Integration](#14-midi-learn--hardware-controller-integration)
@@ -192,16 +192,28 @@ The **VOICE & GLIDE** section unifies voice management into a single dropdown:
 
 ---
 
-## 11. 8-Slot Modulation Matrix & Tuned LFO Tracking
+## 11. 16-Slot Modulation Matrix & Tuned LFO Tracking
 
 <p align="center">
-  <img src="docs/images/crossmod_mod_matrix.png" alt="8-Slot Modulation Matrix" width="85%">
+  <img src="docs/images/crossmod_mod_matrix.png" alt="16-Slot Modulation Matrix" width="85%">
 </p>
 
 Connect any of the **10 modulation sources** to **25 modulation destinations**:
 
 ### Modulation Sources:
 `LFO 1`, `LFO 2`, `Amp Env`, `Filter Env`, `Mod Env`, `Random S&H`, `Velocity`, `Mod Wheel (CC 1)`, `Pitch Bend`, `Key Track`.
+
+### Working with the Matrix
+* The matrix has 16 slots on two pages (**1-8** and **9-16**).
+* **Drag a source onto a knob** to route it: it takes the first free slot at +25%.
+* Each slot has a **response curve**: Linear, Exponential, Logarithmic, S-Curve or 8 Steps.
+
+### Drawn Waves and Wavetables
+Press **DRAW** on an oscillator to draw its wave, or to load one. Audio files of up to 2048 samples are read as a single cycle; longer files as a wavetable with 2048 samples per frame (up to 64 frames). The **WAVE** knob morphs through the frames and can be modulated (`Osc 1 Wave`, `Osc 2 Wave`). Drawn waves are saved with projects and presets.
+
+### MPE and Tuning
+* **MIDI > MPE Controller** gives every key its own bend, pressure (`Aftertouch`) and slide (`MPE Slide`). Set the bend range to match your controller; most use 48 semitones.
+* **TUNE** offers historical and equal tunings, and loads Scala scales (`.scl`) and keyboard maps (`.kbm`). If an MTS-ESP master is running, CrossMod follows it. The tuning is saved with the project, not with presets.
 
 ### Key Matrix Feature: LFO Pitch Tracking as 3rd/4th Oscillators
 * By routing **`Key Track` $\to$ `LFO 1 Rate`** with **`Amount = +0.50`**, the audio-rate LFO tracks the keyboard in **exact 1V/Oct 12-TET tuning**.
