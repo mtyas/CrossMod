@@ -233,6 +233,7 @@ Press **DRAW** on an oscillator to draw its wave, or to load one. Audio files of
 ### MPE and Tuning
 * **MIDI > MPE Controller** gives every key its own bend, pressure (`Aftertouch`) and slide (`MPE Slide`). Set the bend range to match your controller; most use 48 semitones.
 * **TUNE** offers historical and equal tunings, and loads Scala scales (`.scl`) and keyboard maps (`.kbm`). If an MTS-ESP master is running, CrossMod follows it. The tuning is saved with the project, not with presets.
+* **A B** keeps two versions of the sound to compare: click to switch, right-click to copy the one you hear to the other. B starts as a copy of A. MIDI assignments stay as they are, Undo starts afresh after a switch, and only the version you hear is saved with the project.
 
 ### Key Matrix Feature: LFO Pitch Tracking as 3rd/4th Oscillators
 * By routing **`Key Track` $\to$ `LFO 1 Rate`** with **`Amount = +0.50`**, the audio-rate LFO tracks the keyboard in **exact 1V/Oct 12-TET tuning**.
