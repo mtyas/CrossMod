@@ -22,7 +22,7 @@ jobs:
             artifact_name: CrossMod-Windows
             build_dir: build
             cmake_flags: ""
-          - os: macos-14
+          - os: macos-15
             artifact_name: CrossMod-macOS-Universal
             build_dir: build
             cmake_flags: '-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"'
@@ -66,21 +66,21 @@ jobs:
 
       - name: Build Plugins & Standalone
         run: |
-          cmake --build ${{ matrix.build_dir }} --config Release --target CrossMod_All CrossMod_CLAP CrossModTests --parallel
+          .github/scripts/run.sh cmake --build ${{ matrix.build_dir }} --config Release --target CrossMod_All CrossMod_CLAP CrossModTests --parallel 4
 
       - name: Run Verification Tests
         run: |
           if [ -f "${{ matrix.build_dir }}/Release/CrossModTests.exe" ]; then
-            "${{ matrix.build_dir }}/Release/CrossModTests.exe"
+            .github/scripts/run.sh "${{ matrix.build_dir }}/Release/CrossModTests.exe"
           elif [ -f "${{ matrix.build_dir }}/CrossModTests" ]; then
-            "${{ matrix.build_dir }}/CrossModTests"
+            .github/scripts/run.sh "${{ matrix.build_dir }}/CrossModTests"
           elif [ -f "${{ matrix.build_dir }}/CrossModTests_artefacts/Release/CrossModTests" ]; then
-            "${{ matrix.build_dir }}/CrossModTests_artefacts/Release/CrossModTests"
+            .github/scripts/run.sh "${{ matrix.build_dir }}/CrossModTests_artefacts/Release/CrossModTests"
           else
             echo "Searching for CrossModTests binary..."
             TEST_BIN=$(find ${{ matrix.build_dir }} -type f \( -name "CrossModTests" -o -name "CrossModTests.exe" \) | head -n 1)
             if [ -n "$TEST_BIN" ]; then
-              "$TEST_BIN"
+              .github/scripts/run.sh "$TEST_BIN"
             else
               echo "Error: CrossModTests executable not found."
               exit 1
