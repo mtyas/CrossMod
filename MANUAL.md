@@ -142,6 +142,12 @@ Positioned between the cross-mod knobs, the custom CRT reticle oscilloscope prov
 
 CrossMod features a zero-delay Topology-Preserving Transform (TPT) State Variable Filter:
 * **Filter Topologies**: **Lowpass 24dB/oct (4-pole cascade)**, **Lowpass 12dB/oct (2-pole)**, **Bandpass 12dB/oct**, and **Highpass 12dB/oct**.
+* **Filter Models**: the left menu changes what kind of filter it is.
+  * **Classic**: the state variable filter described above.
+  * **Ladder**: four poles with feedback around all of them, for rounder basses and squelchier sweeps. All four types work.
+  * **Notch**: removes the frequency at `CUTOFF`; more `RESONANCE` makes the hole narrower.
+  * **Comb**: a tuned echo. `CUTOFF` is its pitch and `RESONANCE` how long it rings. The two low-pass types damp it like a string, the band-pass type leaves it bright, and the high-pass type inverts it (hollow, an octave lower). Set `TRACK` to 0.50 to play it in tune.
+  * **Vowel**: `CUTOFF` moves through U, O, A, E and I, and `RESONANCE` makes them more pronounced.
 * **1V/Oct Key Tracking**: Setting `FILTER KEY TRACK` to `0.50` produces **exact 1V/Oct 12-TET tuning**. When resonance is raised to maximum ($0.99$), the filter self-oscillates as a pure sine-wave synthesizer tracked cleanly across the entire keyboard. Setting tracking to `1.0` doubles the response to 2V/Oct.
 * **Analog Drive**: Soft-saturates the filter core using $C^2$-continuous hyperbolic tangent curves, imparting vintage warmth and harmonic density.
 * **Envelope Amount**: Bipolar modulation ($\pm 5\text{ octaves}$) driven by the dedicated Filter ADSR envelope.
@@ -174,6 +180,18 @@ The **VOICE & GLIDE** section unifies voice management into a single dropdown:
 7. **Chaos Diffuse**: Non-linear chaotic phase differential network ($\tanh(2.5 \cdot \Delta v) + 0.35 \cdot \sin(6.28 \cdot v) - 0.2 \cdot v^3$), producing evolving generative textures and analog phase distortion.
 
 * **Dual Independent Glide (Glide 1 & Glide 2)**: Set separate portamento glide times for Oscillator 1 and Oscillator 2 ($0.00\text{ s} - 2.50\text{ s}$). Polyphonic glide works across all poly modes!
+* **Unison**: In the poly modes, `UNISON` gives every note up to 4 voices. `DETUNE` sets how far apart they are and `SPREAD` how wide they sit. They share the 16 voices, so 4 voices per note leaves 4 notes at once.
+
+### Arpeggiator and Step Modulator
+
+<p align="center">
+  <img src="docs/images/crossmod_arp_steps.png" alt="Arpeggiator and step modulator" width="45%">
+</p>
+
+Press **ARP** in the header.
+
+* **Arpeggiator**: plays the held keys one by one (Up, Down, Up / Down, As Played, Random) or together (Chord), over up to 4 octaves. `GATE` is the length of each note. **HOLD**, or the sustain pedal, keeps it playing after you let go; the next chord replaces the old one. While the host plays, the steps follow its beat.
+* **Step modulator**: draw up to 16 values and choose what they move. Right-click sets a step to zero. `GLIDE` slides from one value to the next. It works alongside the matrix, so it does not use up a slot. When the host is stopped, it starts with the first note.
 
 ---
 
@@ -331,6 +349,12 @@ CrossMod is part of the **MTYAS Audio Suite** and is designed to interface direc
 | `filterCutoff` | Cutoff | 20 to 20000 Hz | 15000 Hz | Filter Cutoff Frequency |
 | `filterResonance` | Resonance | 0.0 to 1.0 | 0.1 | Filter Q / Self-oscillation |
 | `filterKeyTrack` | Key Track | 0.0 to 1.0 | 0.2 (0.5=1V/Oct) | Keyboard Cutoff Tracking |
+| `filterModel` | Filter Model | 0 to 4 | 0 (Classic) | Classic, Ladder, Notch, Comb, Vowel |
+| `unisonVoices` | Unison | 1 to 4 | 1 | Voices per note in the poly modes |
+| `unisonDetune` | Detune | 0 to 100 ct | 12 ct | Distance of the outer unison voices |
+| `unisonWidth` | Spread | 0.0 to 1.0 | 0.6 | Stereo width of the unison voices |
+| `arpOn`, `arpMode`, `arpRate`, `arpOctaves`, `arpGate`, `arpHold` | Arpeggiator | | Off | See section 9 |
+| `seqDest`, `seqAmount`, `seqRate`, `seqLength`, `seqGlide`, `seqStep_0` to `_15` | Step Modulator | | None | See section 9 |
 | `vcaSaturation` | VCA Warmth | 0.0 to 1.0 | 0.1 | Analog Tube Saturation |
 | `fxRoutingOrder` | FX Order | 0 to 3 | 0 (M-D-R) | Multi-FX stage order |
 

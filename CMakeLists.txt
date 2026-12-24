@@ -178,6 +178,8 @@ target_sources(CrossMod PRIVATE
     Source/CrossMod/DSP/Envelope.h
     Source/CrossMod/DSP/LFO.h
     Source/CrossMod/DSP/VintageFilter.h
+    Source/CrossMod/DSP/Arpeggiator.h
+    Source/CrossMod/DSP/StepModulator.h
     Source/CrossMod/DSP/ModMatrix.h
     Source/CrossMod/DSP/CrossModVoice.h
     Source/CrossMod/DSP/CrossModEngine.h
