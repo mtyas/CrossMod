@@ -14,7 +14,7 @@
 8. [VCA, Warmth Saturation & Stereo Imaging](#8-vca-warmth-saturation--stereo-imaging)
 9. [Voice Modes (7 Topologies) & Dual Independent Glide](#9-voice-modes-7-topologies--dual-independent-glide)
 10. [Audio-Rate LFOs & ADSR Envelopes](#10-audio-rate-lfos--adsr-envelopes)
-11. [8-Slot Modulation Matrix & Tuned LFO Tracking](#11-8-slot-modulation-matrix--tuned-lfo-tracking)
+11. [16-Slot Modulation Matrix & Tuned LFO Tracking](#11-16-slot-modulation-matrix--tuned-lfo-tracking)
 12. [Studio Multi-Effects Chain (Order Reconfigurable)](#12-studio-multi-effects-chain-order-reconfigurable)
 13. [Preset Management & 11 Factory Presets](#13-preset-management--11-factory-presets)
 14. [MIDI Learn & Hardware Controller Integration](#14-midi-learn--hardware-controller-integration)
@@ -142,6 +142,12 @@ Positioned between the cross-mod knobs, the custom CRT reticle oscilloscope prov
 
 CrossMod features a zero-delay Topology-Preserving Transform (TPT) State Variable Filter:
 * **Filter Topologies**: **Lowpass 24dB/oct (4-pole cascade)**, **Lowpass 12dB/oct (2-pole)**, **Bandpass 12dB/oct**, and **Highpass 12dB/oct**.
+* **Filter Models**: the left menu changes what kind of filter it is.
+  * **Classic**: the state variable filter described above.
+  * **Ladder**: four poles with feedback around all of them, for rounder basses and squelchier sweeps. All four types work.
+  * **Notch**: removes the frequency at `CUTOFF`; more `RESONANCE` makes the hole narrower.
+  * **Comb**: a tuned echo. `CUTOFF` is its pitch and `RESONANCE` how long it rings. The two low-pass types damp it like a string, the band-pass type leaves it bright, and the high-pass type inverts it (hollow, an octave lower). Set `TRACK` to 0.50 to play it in tune.
+  * **Vowel**: `CUTOFF` moves through U, O, A, E and I, and `RESONANCE` makes them more pronounced.
 * **1V/Oct Key Tracking**: Setting `FILTER KEY TRACK` to `0.50` produces **exact 1V/Oct 12-TET tuning**. When resonance is raised to maximum ($0.99$), the filter self-oscillates as a pure sine-wave synthesizer tracked cleanly across the entire keyboard. Setting tracking to `1.0` doubles the response to 2V/Oct.
 * **Analog Drive**: Soft-saturates the filter core using $C^2$-continuous hyperbolic tangent curves, imparting vintage warmth and harmonic density.
 * **Envelope Amount**: Bipolar modulation ($\pm 5\text{ octaves}$) driven by the dedicated Filter ADSR envelope.
@@ -174,6 +180,19 @@ The **VOICE & GLIDE** section unifies voice management into a single dropdown:
 7. **Chaos Diffuse**: Non-linear chaotic phase differential network ($\tanh(2.5 \cdot \Delta v) + 0.35 \cdot \sin(6.28 \cdot v) - 0.2 \cdot v^3$), producing evolving generative textures and analog phase distortion.
 
 * **Dual Independent Glide (Glide 1 & Glide 2)**: Set separate portamento glide times for Oscillator 1 and Oscillator 2 ($0.00\text{ s} - 2.50\text{ s}$). Polyphonic glide works across all poly modes!
+* **Unison**: In the poly modes, `UNISON` gives every note up to 4 voices. `DETUNE` sets how far apart they are and `SPREAD` how wide they sit. They share the 16 voices, so 4 voices per note leaves 4 notes at once.
+
+### Arpeggiator, Step Modulator and Audio Input
+
+<p align="center">
+  <img src="docs/images/crossmod_arp_steps.png" alt="Arpeggiator and step modulator" width="45%">
+</p>
+
+Press **ARP** in the header.
+
+* **Arpeggiator**: plays the held keys one by one (Up, Down, Up / Down, As Played, Random) or together (Chord), over up to 4 octaves. `GATE` is the length of each note. **HOLD**, or the sustain pedal, keeps it playing after you let go; the next chord replaces the old one. While the host plays, the steps follow its beat.
+* **Step modulator**: draw up to 16 values and choose what they move. Right-click sets a step to zero. `GLIDE` slides from one value to the next. It works alongside the matrix, so it does not use up a slot. When the host is stopped, it starts with the first note.
+* **Audio In**: choose another track as CrossMod's sidechain input in your DAW, and its loudness becomes the matrix source `Audio In`: a kick can duck the VCA, a voice can open the filter. `SENS` sets how loud the track has to be for full effect, `ATTACK` and `RELEASE` how fast the source follows. The input itself is never heard.
 
 ---
 
@@ -192,16 +211,29 @@ The **VOICE & GLIDE** section unifies voice management into a single dropdown:
 
 ---
 
-## 11. 8-Slot Modulation Matrix & Tuned LFO Tracking
+## 11. 16-Slot Modulation Matrix & Tuned LFO Tracking
 
 <p align="center">
-  <img src="docs/images/crossmod_mod_matrix.png" alt="8-Slot Modulation Matrix" width="85%">
+  <img src="docs/images/crossmod_mod_matrix.png" alt="16-Slot Modulation Matrix" width="85%">
 </p>
 
-Connect any of the **10 modulation sources** to **25 modulation destinations**:
+Connect any of the **13 modulation sources** to **25 modulation destinations**:
 
 ### Modulation Sources:
-`LFO 1`, `LFO 2`, `Amp Env`, `Filter Env`, `Mod Env`, `Random S&H`, `Velocity`, `Mod Wheel (CC 1)`, `Pitch Bend`, `Key Track`.
+`LFO 1`, `LFO 2`, `Amp Env`, `Filter Env`, `Mod Env`, `Random S&H`, `Velocity`, `Mod Wheel (CC 1)`, `Pitch Bend`, `Aftertouch`, `Key Track`, `MPE Slide`, `Audio In`.
+
+### Working with the Matrix
+* The matrix has 16 slots on two pages (**1-8** and **9-16**).
+* **Drag a source onto a knob** to route it: it takes the first free slot at +25%.
+* Each slot has a **response curve**: Linear, Exponential, Logarithmic, S-Curve or 8 Steps.
+
+### Drawn Waves and Wavetables
+Press **DRAW** on an oscillator to draw its wave, or to load one. Audio files of up to 2048 samples are read as a single cycle; longer files as a wavetable with 2048 samples per frame (up to 64 frames). The **WAVE** knob morphs through the frames and can be modulated (`Osc 1 Wave`, `Osc 2 Wave`). Drawn waves are saved with projects and presets.
+
+### MPE and Tuning
+* **MIDI > MPE Controller** gives every key its own bend, pressure (`Aftertouch`) and slide (`MPE Slide`). Set the bend range to match your controller; most use 48 semitones.
+* **TUNE** offers historical and equal tunings, and loads Scala scales (`.scl`) and keyboard maps (`.kbm`). If an MTS-ESP master is running, CrossMod follows it. The tuning is saved with the project, not with presets.
+* **A B** keeps two versions of the sound to compare: click to switch, right-click to copy the one you hear to the other. B starts as a copy of A. MIDI assignments stay as they are, Undo starts afresh after a switch, and only the version you hear is saved with the project.
 
 ### Key Matrix Feature: LFO Pitch Tracking as 3rd/4th Oscillators
 * By routing **`Key Track` $\to$ `LFO 1 Rate`** with **`Amount = +0.50`**, the audio-rate LFO tracks the keyboard in **exact 1V/Oct 12-TET tuning**.
@@ -236,6 +268,8 @@ CrossMod includes a three-stage effects processor with **4 selectable routing or
 ---
 
 ## 13. Preset Management & 11 Factory Presets
+
+Click the preset name to open the list. Type to search in the names; click a star to mark a favourite, and **Favourites** to see only those. A click or the up and down keys load a preset while the list stays open, so you can try one after the other. Return, a double-click, Escape or a click outside close it.
 
 CrossMod includes 11 factory presets crafted by **mtyas**:
 1. **`01 - Init Dual Sine`**: Clean benchmark dual sine sound with subtle saturation.
@@ -319,6 +353,13 @@ CrossMod is part of the **MTYAS Audio Suite** and is designed to interface direc
 | `filterCutoff` | Cutoff | 20 to 20000 Hz | 15000 Hz | Filter Cutoff Frequency |
 | `filterResonance` | Resonance | 0.0 to 1.0 | 0.1 | Filter Q / Self-oscillation |
 | `filterKeyTrack` | Key Track | 0.0 to 1.0 | 0.2 (0.5=1V/Oct) | Keyboard Cutoff Tracking |
+| `filterModel` | Filter Model | 0 to 4 | 0 (Classic) | Classic, Ladder, Notch, Comb, Vowel |
+| `unisonVoices` | Unison | 1 to 4 | 1 | Voices per note in the poly modes |
+| `unisonDetune` | Detune | 0 to 100 ct | 12 ct | Distance of the outer unison voices |
+| `unisonWidth` | Spread | 0.0 to 1.0 | 0.6 | Stereo width of the unison voices |
+| `arpOn`, `arpMode`, `arpRate`, `arpOctaves`, `arpGate`, `arpHold` | Arpeggiator | | Off | See section 9 |
+| `seqDest`, `seqAmount`, `seqRate`, `seqLength`, `seqGlide`, `seqStep_0` to `_15` | Step Modulator | | None | See section 9 |
+| `inputGain`, `inputAttack`, `inputRelease` | Audio In | -12 to 36 dB, 0.5 to 500 ms, 5 to 3000 ms | 6 dB, 5 ms, 150 ms | See section 9 |
 | `vcaSaturation` | VCA Warmth | 0.0 to 1.0 | 0.1 | Analog Tube Saturation |
 | `fxRoutingOrder` | FX Order | 0 to 3 | 0 (M-D-R) | Multi-FX stage order |
 

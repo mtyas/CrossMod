@@ -22,7 +22,7 @@ jobs:
             artifact_name: CrossMod-Windows
             build_dir: build
             cmake_flags: ""
-          - os: macos-14
+          - os: macos-15
             artifact_name: CrossMod-macOS-Universal
             build_dir: build
             cmake_flags: '-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"'
@@ -66,21 +66,21 @@ jobs:
 
       - name: Build Plugins & Standalone
         run: |
-          cmake --build ${{ matrix.build_dir }} --config Release --target CrossMod_All CrossMod_CLAP CrossModTests --parallel
+          .github/scripts/run.sh cmake --build ${{ matrix.build_dir }} --config Release --target CrossMod_All CrossMod_CLAP CrossModTests --parallel 4
 
       - name: Run Verification Tests
         run: |
           if [ -f "${{ matrix.build_dir }}/Release/CrossModTests.exe" ]; then
-            "${{ matrix.build_dir }}/Release/CrossModTests.exe"
+            .github/scripts/run.sh "${{ matrix.build_dir }}/Release/CrossModTests.exe"
           elif [ -f "${{ matrix.build_dir }}/CrossModTests" ]; then
-            "${{ matrix.build_dir }}/CrossModTests"
+            .github/scripts/run.sh "${{ matrix.build_dir }}/CrossModTests"
           elif [ -f "${{ matrix.build_dir }}/CrossModTests_artefacts/Release/CrossModTests" ]; then
-            "${{ matrix.build_dir }}/CrossModTests_artefacts/Release/CrossModTests"
+            .github/scripts/run.sh "${{ matrix.build_dir }}/CrossModTests_artefacts/Release/CrossModTests"
           else
             echo "Searching for CrossModTests binary..."
             TEST_BIN=$(find ${{ matrix.build_dir }} -type f \( -name "CrossModTests" -o -name "CrossModTests.exe" \) | head -n 1)
             if [ -n "$TEST_BIN" ]; then
-              "$TEST_BIN"
+              .github/scripts/run.sh "$TEST_BIN"
             else
               echo "Error: CrossModTests executable not found."
               exit 1
@@ -94,6 +94,22 @@ jobs:
           find "${{ matrix.build_dir }}/CrossMod_artefacts" -type d -name "CrossMod.vst3" -exec cp -R {} artifacts-windows/ \; 2>/dev/null || true
           find "${{ matrix.build_dir }}/CrossMod_artefacts" -type f -name "CrossMod.clap" -exec cp {} artifacts-windows/ \; 2>/dev/null || true
           find "${{ matrix.build_dir }}/CrossMod_artefacts" -type f -name "CrossMod.exe" -exec cp {} artifacts-windows/ \; 2>/dev/null || true
+
+      - name: Sign for local use (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          # Ad-hoc signature over each whole bundle (free, not notarised). Without it the bundles leave the
+          # build unsigned or with a broken signature, which macOS reports as "damaged"
+          find build -path '*_artefacts*' \( -name '*.vst3' -o -name '*.clap' -o -name '*.component' -o -name '*.app' \) -prune -print0 |
+            while IFS= read -r -d '' b; do
+              codesign --force --deep --sign - "$b"
+              codesign --verify --strict "$b"
+            done
+
+      - name: Validate plugins (pluginval, clap-validator)
+        shell: bash
+        run: .github/scripts/validate-plugins.sh build
 
       - name: Stage Artifacts (macOS)
         if: runner.os == 'macOS'
@@ -114,11 +130,18 @@ jobs:
           find "${{ matrix.build_dir }}/CrossMod_artefacts" -type d -name "CrossMod.clap" -exec cp -R {} artifacts-linux/ \; 2>/dev/null || true
           find "${{ matrix.build_dir }}/CrossMod_artefacts" -type f -name "CrossMod" -exec cp {} artifacts-linux/ \; 2>/dev/null || true
 
+      # GitHub drops the executable permission of loose files, so the apps would not start. A zip keeps it
+      - name: Zip (macOS, Linux)
+        if: runner.os != 'Windows'
+        run: |
+          dir=artifacts-macos; [ "$RUNNER_OS" = "Linux" ] && dir=artifacts-linux
+          mkdir -p packaged
+          (cd "$dir" && zip -qry "../packaged/${{ matrix.artifact_name }}.zip" .)
+
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact_name }}
           path: |
             artifacts-windows
-            artifacts-macos
-            artifacts-linux
+            packaged

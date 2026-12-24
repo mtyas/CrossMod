@@ -34,6 +34,8 @@ public:
         }
     }
 
+    void setPianoRollVisible(bool v) { midiMonitor.setRollShown(v); }
+
     void setKeyboardVisible(bool v)
     {
         if (keyboardVisible != v)
@@ -55,6 +57,8 @@ private:
 
     RackComponent rack;
     MidiMonitorComponent midiMonitor;
+    MidiDragTile midiDragTile;
+    juce::TooltipWindow tooltips{ this, 600 };
     VirtualKeyboardComponent virtualKeyboard;
     bool keyboardVisible = true;
 

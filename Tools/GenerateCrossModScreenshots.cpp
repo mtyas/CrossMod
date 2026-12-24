@@ -3,6 +3,7 @@
 #include <iostream>
 #include "../Source/CrossMod/CrossModProcessor.h"
 #include "../Source/CrossMod/UI/CrossModEditor.h"
+#include "../Source/CrossMod/UI/PatternComponent.h"
 
 int main(int argc, char* argv[])
 {
@@ -87,6 +88,26 @@ int main(int argc, char* argv[])
     // Studio Multi-FX Section
     auto studioFx = fullImg.getClippedImage(juce::Rectangle<int>(24, 661, 1010, 156));
     saveImage(studioFx, "crossmod_studio_fx.png");
+
+    // Arpeggiator and step modulator, with an example pattern
+    {
+        const auto set = [&](const juce::ParameterID& id, float value)
+        {
+            auto* parameter = processor.getAPVTS().getParameter(id.getParamID());
+            parameter->setValueNotifyingHost(parameter->convertTo0to1(value));
+        };
+        set(CrossModIDs::arpOn, 1.0f);
+        set(CrossModIDs::arpMode, 2.0f);
+        set(CrossModIDs::arpOctaves, 2.0f);
+        set(CrossModIDs::seqDest, (float) ModDestination::FilterCutoff);
+        const float steps[16] = { 0.9f, 0.1f, 0.4f, -0.3f, 0.7f, 0.0f, -0.5f, 0.2f, 1.0f, 0.3f, -0.2f, 0.5f, -0.8f, 0.6f, 0.1f, -0.4f };
+        for (int i = 0; i < 16; ++i)
+            set(CrossModIDs::seqStep(i), steps[i]);
+        PatternComponent pattern(processor);
+        for (int i = 0; i < 10; ++i)
+            juce::MessageManager::getInstance()->runDispatchLoopUntil(10);
+        saveImage(pattern.createComponentSnapshot(pattern.getLocalBounds(), false, 1.0f), "crossmod_arp_steps.png");
+    }
 
     std::cout << "All CrossMod screenshots generated successfully!" << std::endl;
     return 0;
