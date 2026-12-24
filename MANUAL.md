@@ -269,6 +269,8 @@ CrossMod includes a three-stage effects processor with **4 selectable routing or
 
 ## 13. Preset Management & 11 Factory Presets
 
+Click the preset name to open the list. Type to search in the names; click a star to mark a favourite, and **Favourites** to see only those. A click or the up and down keys load a preset while the list stays open, so you can try one after the other. Return, a double-click, Escape or a click outside close it.
+
 CrossMod includes 11 factory presets crafted by **mtyas**:
 1. **`01 - Init Dual Sine`**: Clean benchmark dual sine sound with subtle saturation.
 2. **`02 - Deep Cross Bass`**: Punchy sub-bass with gentle 1->2 cross modulation.
