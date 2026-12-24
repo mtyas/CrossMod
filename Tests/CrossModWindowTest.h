@@ -8,6 +8,11 @@
 /** The window: every control in its place, and the pictures, typed values and modulation work */
 inline void testCrossModWindow(const std::function<void(bool, const char*)>& check)
 {
+    if (juce::Desktop::getInstance().getDisplays().displays.isEmpty())
+    {
+        std::cout << "  no display here: the window is not tested" << std::endl;
+        return;
+    }
     CrossModProcessor processor;
     processor.setPlayConfigDetails(0, 2, 48000.0, 512);
     processor.prepareToPlay(48000.0, 512);
