@@ -182,7 +182,7 @@ The **VOICE & GLIDE** section unifies voice management into a single dropdown:
 * **Dual Independent Glide (Glide 1 & Glide 2)**: Set separate portamento glide times for Oscillator 1 and Oscillator 2 ($0.00\text{ s} - 2.50\text{ s}$). Polyphonic glide works across all poly modes!
 * **Unison**: In the poly modes, `UNISON` gives every note up to 4 voices. `DETUNE` sets how far apart they are and `SPREAD` how wide they sit. They share the 16 voices, so 4 voices per note leaves 4 notes at once.
 
-### Arpeggiator and Step Modulator
+### Arpeggiator, Step Modulator and Audio Input
 
 <p align="center">
   <img src="docs/images/crossmod_arp_steps.png" alt="Arpeggiator and step modulator" width="45%">
@@ -192,6 +192,7 @@ Press **ARP** in the header.
 
 * **Arpeggiator**: plays the held keys one by one (Up, Down, Up / Down, As Played, Random) or together (Chord), over up to 4 octaves. `GATE` is the length of each note. **HOLD**, or the sustain pedal, keeps it playing after you let go; the next chord replaces the old one. While the host plays, the steps follow its beat.
 * **Step modulator**: draw up to 16 values and choose what they move. Right-click sets a step to zero. `GLIDE` slides from one value to the next. It works alongside the matrix, so it does not use up a slot. When the host is stopped, it starts with the first note.
+* **Audio In**: choose another track as CrossMod's sidechain input in your DAW, and its loudness becomes the matrix source `Audio In`: a kick can duck the VCA, a voice can open the filter. `SENS` sets how loud the track has to be for full effect, `ATTACK` and `RELEASE` how fast the source follows. The input itself is never heard.
 
 ---
 
@@ -216,10 +217,10 @@ Press **ARP** in the header.
   <img src="docs/images/crossmod_mod_matrix.png" alt="16-Slot Modulation Matrix" width="85%">
 </p>
 
-Connect any of the **10 modulation sources** to **25 modulation destinations**:
+Connect any of the **13 modulation sources** to **25 modulation destinations**:
 
 ### Modulation Sources:
-`LFO 1`, `LFO 2`, `Amp Env`, `Filter Env`, `Mod Env`, `Random S&H`, `Velocity`, `Mod Wheel (CC 1)`, `Pitch Bend`, `Key Track`.
+`LFO 1`, `LFO 2`, `Amp Env`, `Filter Env`, `Mod Env`, `Random S&H`, `Velocity`, `Mod Wheel (CC 1)`, `Pitch Bend`, `Aftertouch`, `Key Track`, `MPE Slide`, `Audio In`.
 
 ### Working with the Matrix
 * The matrix has 16 slots on two pages (**1-8** and **9-16**).
@@ -355,6 +356,7 @@ CrossMod is part of the **MTYAS Audio Suite** and is designed to interface direc
 | `unisonWidth` | Spread | 0.0 to 1.0 | 0.6 | Stereo width of the unison voices |
 | `arpOn`, `arpMode`, `arpRate`, `arpOctaves`, `arpGate`, `arpHold` | Arpeggiator | | Off | See section 9 |
 | `seqDest`, `seqAmount`, `seqRate`, `seqLength`, `seqGlide`, `seqStep_0` to `_15` | Step Modulator | | None | See section 9 |
+| `inputGain`, `inputAttack`, `inputRelease` | Audio In | -12 to 36 dB, 0.5 to 500 ms, 5 to 3000 ms | 6 dB, 5 ms, 150 ms | See section 9 |
 | `vcaSaturation` | VCA Warmth | 0.0 to 1.0 | 0.1 | Analog Tube Saturation |
 | `fxRoutingOrder` | FX Order | 0 to 3 | 0 (M-D-R) | Multi-FX stage order |
 
