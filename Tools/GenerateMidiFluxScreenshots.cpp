@@ -79,6 +79,25 @@ int main(int argc, char* argv[])
     auto seqImg = ed->createComponentSnapshot(ed->getLocalBounds(), false, 1.0f);
     saveImage(seqImg, "midiflux_scale_sequencer.png");
 
+    // 3. The harmonic modules, with the piano roll open
+    ed->setScaleSequencerVisible(false);
+    auto& chain = processor.getChain();
+    chain.clearAllBlocks();
+    for (const char* type : { "chords", "voice_leading", "chord_follow", "channel_spread" })
+        chain.addBlock(type);
+    ed->setPianoRollVisible(true);
+    juce::AudioBuffer<float> audio(2, 512);
+    const int roots[] = { 60, 65, 67, 69, 64, 62, 67, 60 };
+    for (int i = 0; i < 64; ++i)
+    {
+        juce::MidiBuffer midi;
+        if (i % 8 == 0) midi.addEvent(juce::MidiMessage::noteOn(1, roots[i / 8], (juce::uint8) 100), 0);
+        if (i % 8 == 7) midi.addEvent(juce::MidiMessage::noteOff(1, roots[i / 8]), 0);
+        processor.processBlock(audio, midi);
+        juce::MessageManager::getInstance()->runDispatchLoopUntil(60);
+    }
+    saveImage(ed->createComponentSnapshot(ed->getLocalBounds(), false, 1.0f), "midiflux_piano_roll.png");
+
     std::cout << "All MidiFlux screenshots generated successfully!" << std::endl;
     return 0;
 }
