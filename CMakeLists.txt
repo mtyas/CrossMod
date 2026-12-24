@@ -211,6 +211,7 @@ target_sources(CrossMod PRIVATE
     Source/CrossMod/UI/CrossModVisualizer.h
     Source/CrossMod/UI/CrossModVisualizer.cpp
     Source/CrossMod/UI/ModMatrixComponent.h
+    Source/CrossMod/UI/ModMatrixComponent.cpp
     Source/CrossMod/UI/FxSectionComponent.h
     Source/CrossMod/UI/FxSectionComponent.cpp
     Source/CrossMod/UI/CrossModEditor.h
@@ -253,9 +254,10 @@ clap_juce_extensions_plugin(TARGET CrossMod
 add_executable(CrossModTests Tests/CrossModTests.cpp)
 target_link_libraries(CrossModTests PRIVATE
     CrossMod
-    juce::juce_core
+    juce::juce_gui_extra
 )
 target_include_directories(CrossModTests PRIVATE Source Source/CrossMod)
+target_compile_definitions(CrossModTests PRIVATE JUCE_MODAL_LOOPS_PERMITTED=1)
 
 # CrossMod Screenshot Generation Utility
 add_executable(CrossModScreenshots EXCLUDE_FROM_ALL

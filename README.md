@@ -38,17 +38,17 @@ Paired with a self-oscillating 24dB ladder filter, reorderable studio effects, a
 | Dual PolyBLEP Oscillators & Cross-Mod Core | Resonant VCF & Master VCA |
 | :---: | :---: |
 | ![Oscillators & Cross-Mod](docs/images/crossmod_oscillators_crossmod.png) | ![Resonant VCF & VCA](docs/images/crossmod_filter_vca.png) |
-| *Pristine anti-aliased Sine, Tri, Saw, Square oscillators, isolated Sub-Oscillator, and bidirectional LinFM / TZFM / PM / AM / RingMod.* | *Classic, ladder, notch, comb and vowel filters with exact 1V/Oct tracking, $C^2$ soft saturation, and master warmth leveling.* |
+| *Pristine anti-aliased Sine, Tri, Saw, Square oscillators, isolated Sub-Oscillator, and bidirectional LinFM / TZFM / PM / AM / RingMod.* | *A filter curve you can drag, and that shows the modulation live. Classic, ladder, notch, comb and vowel filters with exact 1V/Oct tracking, $C^2$ soft saturation, and master warmth leveling.* |
 
-| Phosphor CRT Lissajous Phase Vectorscope | Voice Coupling, Dual LFOs & Triple Envelopes |
+| Lissajous Phase Vectorscope | Voice Coupling, Dual LFOs & Triple Envelopes |
 | :---: | :---: |
 | ![CRT Vectorscope](docs/images/crossmod_vectorscope.png) | ![Voice, LFOs & Envelopes](docs/images/crossmod_voice_lfo_envelopes.png) |
-| *Real-time stereo phase-orbit visualization with authentic cathode-ray phosphor glow and $2.8\times$ analog sensitivity boost.* | *7 voice coupling topologies, poly unison, an arpeggiator and 16-step modulator, dual tempo-synced audio-rate LFOs (up to 2 kHz), and dedicated Amp, Filter, and Mod ADSR envelopes. Drag an envelope's points to shape it; dots show where every playing voice is.* |
+| *Shows how the oscillators bend each other, or the stereo sound before and after the effects. Drag it to set both cross-modulation depths at once.* | *7 voice coupling topologies, poly unison, an arpeggiator and 16-step modulator, dual tempo-synced audio-rate LFOs (up to 2 kHz), and dedicated Amp, Filter, and Mod ADSR envelopes. Drag an envelope's points to shape it; dots show where every playing voice is.* |
 
 | 16-Slot Live Modulation Matrix | Studio Multi-FX Section (Reorderable) |
 | :---: | :---: |
 | ![Modulation Matrix](docs/images/crossmod_mod_matrix.png) | ![Studio Multi-FX](docs/images/crossmod_studio_fx.png) |
-| *8 universal modulation routes with bipolar depth scaling and 0% idle CPU overhead via active-slot caching.* | *Stereo Chorus/Flanger/Phaser, Hermite tape delay with zero-discontinuity flutter, and 4-mode algorithmic reverb.* |
+| *All 16 connections at a glance. Drag a source onto any knob to connect it; the knob then shows how far it moves, and where it is now.* | *Stereo Chorus/Flanger/Phaser, Hermite tape delay with zero-discontinuity flutter, and 4-mode algorithmic reverb.* |
 
 ---
 
@@ -63,8 +63,8 @@ Paired with a self-oscillating 24dB ladder filter, reorderable studio effects, a
 > - **Chaos Diffuse**: Non-linear chaotic differential phase mapping creating evolving organic distortion, analog drift, and unpredictable acoustic timbres.
 
 > [!TIP]
-> ### 📺 Real-Time Phosphor CRT Lissajous Vectorscope
-> Rather than a generic digital spectrum graph, CrossMod embeds a modeled analog cathode-ray tube (CRT) display with authentic green phosphor decay trails. It traces the stereo phase relationship and cross-modulation phase orbit between oscillators in real time, giving instant visual feedback on timbral tension, stereo width, and modulation depth.
+> ### 📺 Everything Moves, Everything Can Be Dragged
+> Filter curve, LFOs, envelopes, scope and steps are controls as well as pictures. Amber is what you set, blue is what moves it: every modulated knob shows its range and its position live. The window scales from small to very large.
 
 ---
 
