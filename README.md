@@ -43,7 +43,7 @@ Paired with a self-oscillating 24dB ladder filter, reorderable studio effects, a
 | Phosphor CRT Lissajous Phase Vectorscope | Voice Coupling, Dual LFOs & Triple Envelopes |
 | :---: | :---: |
 | ![CRT Vectorscope](docs/images/crossmod_vectorscope.png) | ![Voice, LFOs & Envelopes](docs/images/crossmod_voice_lfo_envelopes.png) |
-| *Real-time stereo phase-orbit visualization with authentic cathode-ray phosphor glow and $2.8\times$ analog sensitivity boost.* | *7 voice coupling topologies, poly unison, an arpeggiator and 16-step modulator, dual tempo-synced audio-rate LFOs (up to 2 kHz), and dedicated Amp, Filter, and Mod ADSR envelopes.* |
+| *Real-time stereo phase-orbit visualization with authentic cathode-ray phosphor glow and $2.8\times$ analog sensitivity boost.* | *7 voice coupling topologies, poly unison, an arpeggiator and 16-step modulator, dual tempo-synced audio-rate LFOs (up to 2 kHz), and dedicated Amp, Filter, and Mod ADSR envelopes. Drag an envelope's points to shape it; dots show where every playing voice is.* |
 
 | 16-Slot Live Modulation Matrix | Studio Multi-FX Section (Reorderable) |
 | :---: | :---: |
