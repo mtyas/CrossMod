@@ -4,6 +4,7 @@
 #include <cassert>
 #include "../Source/CrossMod/UI/EnvelopeGraph.h"
 #include "ABCompareTest.h"
+#include "UndoTest.h"
 #include "PresetBoxTest.h"
 #include "CrossModWindowTest.h"
 #include <cmath>
@@ -1951,6 +1952,7 @@ int main()
     testEnvelopeGraph();
     std::cout << "\n--- Compare A and B ---\n";
     TEST_ASSERT(testABCompare<CrossModProcessor>() == 0, "Two versions of the sound");
+    TEST_ASSERT(testUndoStraightAfterChange<CrossModProcessor>() == 0, "Undo takes back the change just made");
     testPresetBox([](bool ok, const char* what) { TEST_ASSERT(ok, what); });
     std::cout << "\n--- The window ---\n";
     testCrossModWindow([](bool ok, const char* what) { TEST_ASSERT(ok, what); });

@@ -54,6 +54,8 @@ public:
     CrossModEngine& getEngine() { return engine; }
     juce::MidiKeyboardState& getKeyboardState() { return keyboardState; }
     juce::UndoManager& getUndoManager() { return undoManager; }
+    /** Takes back the last change. Changes made with the controls are only recorded a moment later, so record them first */
+    bool undoLastChange() { apvts.copyState(); return undoManager.undo(); }
     ABCompare& getABCompare() { return abCompare; }
     PresetManager& getPresetManager() { return presetManager; }
     MidiLearnManager& getMidiLearnManager() { return midiLearnManager; }
