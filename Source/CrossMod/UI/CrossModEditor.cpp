@@ -184,7 +184,7 @@ void CrossModContent::setUpHeader()
     moreButton.setTooltip("Load a preset file, or open the presets folder");
     moreButton.onClick = [this] { showPresetMenu(); };
     undoButton.setTooltip("Undo the last change (Cmd/Ctrl + Z)");
-    undoButton.onClick = [this] { processor.getUndoManager().undo(); };
+    undoButton.onClick = [this] { processor.undoLastChange(); };
     redoButton.setTooltip("Redo (Shift + Cmd/Ctrl + Z)");
     redoButton.onClick = [this] { processor.getUndoManager().redo(); };
     midiButton.setTooltip("MIDI learn and MPE");
@@ -521,7 +521,6 @@ bool CrossModEditor::keyPressed(const juce::KeyPress& key)
 {
     if (!key.getModifiers().isCommandDown() || key.getKeyCode() != 'Z')
         return false;
-    auto& undo = processor.getUndoManager();
-    key.getModifiers().isShiftDown() ? undo.redo() : undo.undo();
+    key.getModifiers().isShiftDown() ? processor.getUndoManager().redo() : processor.undoLastChange();
     return true;
 }
