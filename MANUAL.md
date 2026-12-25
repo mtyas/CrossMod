@@ -9,7 +9,7 @@
 3. [Signal Flow & Block Diagram](#3-signal-flow--block-diagram)
 4. [Oscillator Core, Waveforms & 3rd Sub Oscillator](#4-oscillator-core-waveforms--3rd-sub-oscillator)
 5. [Cross-Modulation Engine (5 Modes)](#5-cross-modulation-engine-5-modes)
-6. [Real-Time Lissajous CRT Oscilloscope](#6-real-time-lissajous-crt-oscilloscope)
+6. [Real-Time Lissajous Scope](#6-real-time-lissajous-scope)
 7. [Resonant Filter Section (VCF) & Exact 1V/Oct Key Tracking](#7-resonant-filter-section-vcf--exact-1voct-key-tracking)
 8. [VCA, Warmth Saturation & Stereo Imaging](#8-vca-warmth-saturation--stereo-imaging)
 9. [Voice Modes (7 Topologies) & Dual Independent Glide](#9-voice-modes-7-topologies--dual-independent-glide)
@@ -32,6 +32,22 @@
 **CrossMod** is an analog-inspired, cross-modulation synthesizer designed by **mtyas**. Rather than relying on static wave-tables or sample playback, CrossMod treats its oscillators and voice stages as dynamic, coupled physical and mathematical systems. 
 
 From the crystalline shimmer of **"Galactic Bell Matrix"** and the muscular, ripping bite of **"Cybernetic Lead"** to the organic resonance of **"Coupled Harmonic String"** and the opulent spread of **"Lush Vintage Brass"**, CrossMod spans an immense sonic continuum. With **2x sub-sample oversampling**, **PolyBLEP anti-aliasing**, **zero-latency topology-preserving state-variable filtering**, and **5 distinct cross-modulation algorithms**, CrossMod offers deep expressive agility for producers, composers, and sound designers.
+
+### The window at a glance
+The sound runs through the window from top to bottom: oscillators, filter and output; voices, LFOs and envelopes; the modulation; the effects in the order in which they work. Drag the bottom right corner to make the window larger or smaller. CrossMod remembers the size with your project.
+
+| To do this | Do that |
+| :--- | :--- |
+| Turn a knob | Drag it, or use the mouse wheel. Hold **Shift** for fine steps |
+| Type a value | Click the value below the knob. `1.2k`, `300 ms` or `L20` all work |
+| Reset it | Double-click it |
+| Modulate it | Drag a source from the strip in the middle of the window onto it |
+| Everything else | Right-click it: amount of each modulation, MIDI learn, reset |
+| Find out what it does | Rest the mouse on it |
+
+**The pictures can be dragged too**: the filter curve, the arrow below it, the LFOs, the points of the envelopes, the scope and the steps. Double-click them to reset.
+
+**Amber is what you set, blue is what moves it.** The blue arc around a knob is how far its modulation can take it, the dot where it is now. Point at a source to see which knobs it moves. Controls that do nothing with the present settings are faint.
 
 ---
 
@@ -70,7 +86,7 @@ graph TD
     end
     
     VCA --> MasterSum["Master Stereo Bus & Pan"]
-    MasterSum --> Visualizer["CRT Vector Lissajous Scope (Pre-FX / Post-FX / X-Mod)"]
+    MasterSum --> Visualizer["Lissajous Scope (Pre-FX / Post-FX / X-Mod)"]
     MasterSum --> FXChain["Studio Multi-FX (Modulation -> Delay -> Reverb Reorderable)"]
     FXChain --> Out["Master Output & Peak VU Meters"]
 ```
@@ -120,17 +136,17 @@ CrossMod provides bidirectional modulation where Osc 1 can modulate Osc 2 and Os
 
 ---
 
-## 6. Real-Time Lissajous CRT Oscilloscope
+## 6. Real-Time Lissajous Scope
 
 <p align="center">
-  <img src="docs/images/crossmod_vectorscope.png" alt="CRT Lissajous Phase Vectorscope" width="45%">
+  <img src="docs/images/crossmod_vectorscope.png" alt="Lissajous scope" width="45%">
 </p>
 
-Positioned between the cross-mod knobs, the custom CRT reticle oscilloscope provides pure 2D Lissajous phase monitoring:
+The scope sits above the two depth knobs. In its **MODEL** view you can drag it: sideways for `OSC 1 > 2`, up or down for `OSC 2 > 1`.
 
-1. **X-MOD LISSAJOUS**: Visualizes the internal 2D orbital trajectory between Oscillator 1 ($X$) and Oscillator 2 ($Y$), revealing harmonic ratios, phase locks, and cross-mod deformation.
-2. **PRE-FX LISSAJOUS**: Real-time 2D vector stereo phase scope ($X = \text{Left}, Y = \text{Right}$) of the dry synthesizer engine before the multi-effects rack.
-3. **POST-FX LISSAJOUS**: Real-time 2D vector stereo phase scope after the Multi-FX chain, displaying stereo widening, chorus motion, delay ping-ponging, and reverb diffusion.
+1. **MODEL**: Visualizes the internal 2D orbital trajectory between Oscillator 1 ($X$) and Oscillator 2 ($Y$), revealing harmonic ratios, phase locks, and cross-mod deformation.
+2. **DRY**: Real-time 2D vector stereo phase scope ($X = \text{Left}, Y = \text{Right}$) of the dry synthesizer engine before the multi-effects rack.
+3. **WET**: Real-time 2D vector stereo phase scope after the Multi-FX chain, displaying stereo widening, chorus motion, delay ping-ponging, and reverb diffusion.
 
 ---
 
@@ -139,6 +155,8 @@ Positioned between the cross-mod knobs, the custom CRT reticle oscilloscope prov
 <p align="center">
   <img src="docs/images/crossmod_filter_vca.png" alt="Resonant VCF & Master VCA" width="60%">
 </p>
+
+The picture shows what the filter lets through. Drag it sideways for the cutoff and up or down for the resonance; drag the arrow below it for the envelope amount. The blue curve is the filter as it is at this moment, with all its modulation.
 
 CrossMod features a zero-delay Topology-Preserving Transform (TPT) State Variable Filter:
 * **Filter Topologies**: **Lowpass 24dB/oct (4-pole cascade)**, **Lowpass 12dB/oct (2-pole)**, **Bandpass 12dB/oct**, and **Highpass 12dB/oct**.
@@ -172,7 +190,7 @@ CrossMod features a zero-delay Topology-Preserving Transform (TPT) State Variabl
 The **VOICE & GLIDE** section unifies voice management into a single dropdown:
 
 1. **Mono**: Pure monophonic mode with high-note priority legato note buffer.
-2. **Mono Unison**: Stacks **8 voices** onto a single note with automatic wide stereo spreading and detuning up to **$\pm 12.0\text{ semitones}$** (1 full octave) via the `VOICE X-MOD` knob.
+2. **Mono Unison**: Stacks **8 voices** onto a single note with automatic wide stereo spreading and detuning up to **$\pm 12.0\text{ semitones}$** (1 full octave) via the `THICKNESS` knob (the same knob is `NOTE X-MOD` in modes 4 to 7).
 3. **Poly (Multi-Mono)**: Standard 16-voice polyphony where each voice operates independently.
 4. **Cyclic Ring**: Daisy-chained closed circular ring modulation loop ($1 \to 2 \to 3 \to \dots \to N \to 1$). Each voice ring-modulates with its neighbor, producing complex metallic bell beating.
 5. **Sympathetic All**: Acoustic soundboard body modeling. Computes the composite vibration of all held keys and feeds resonant formant modulation into all voices, sounding like an acoustic grand piano body.
@@ -188,11 +206,11 @@ The **VOICE & GLIDE** section unifies voice management into a single dropdown:
   <img src="docs/images/crossmod_arp_steps.png" alt="Arpeggiator and step modulator" width="45%">
 </p>
 
-Press **ARP** in the header.
+Click **ARP + STEPS** below the envelopes.
 
 * **Arpeggiator**: plays the held keys one by one (Up, Down, Up / Down, As Played, Random) or together (Chord), over up to 4 octaves. `GATE` is the length of each note. **HOLD**, or the sustain pedal, keeps it playing after you let go; the next chord replaces the old one. While the host plays, the steps follow its beat.
 * **Step modulator**: draw up to 16 values and choose what they move. Right-click sets a step to zero. `GLIDE` slides from one value to the next. It works alongside the matrix, so it does not use up a slot. When the host is stopped, it starts with the first note.
-* **Audio In**: choose another track as CrossMod's sidechain input in your DAW, and its loudness becomes the matrix source `Audio In`: a kick can duck the VCA, a voice can open the filter. `SENS` sets how loud the track has to be for full effect, `ATTACK` and `RELEASE` how fast the source follows. The input itself is never heard.
+* **Audio In**: choose another track as CrossMod's sidechain input in your DAW, and its loudness becomes the matrix source `Audio In`: a kick can duck the VCA, a voice can open the filter. `SENSITIVITY` sets how loud the track has to be for full effect, `ATTACK` and `RELEASE` how fast the source follows. The input itself is never heard.
 
 ---
 
@@ -202,12 +220,14 @@ Press **ARP** in the header.
 * **Rate Range**: $0.01\text{ Hz}$ (ultra-slow 100-second cycles) to **$2000.0\text{ Hz}$** (audio frequencies).
 * **Waveforms**: **Sine**, **Triangle**, **Saw Up**, **Saw Down**, **Square**, and **Sample & Hold**.
 * **BPM Sync**: Synchronizes to DAW tempo across 15 musical subdivisions (1/32 to 4 Bars including triplets and dotted notes).
-* **Key Retrigger**: Restarts LFO phase on note strike.
+* **RESTART**: starts the LFO again with every note.
+* The picture shows its shape and where it is. Drag it up or down for the rate.
 
 ### Triple ADSR Envelopes
 * **Amp Envelope**: Dedicated amplitude contour with smooth exponential decay and release.
 * **Filter Envelope**: Cutoff contour with bipolar depth control.
 * **Mod Envelope**: General-purpose modulation envelope routed via the Matrix.
+* Drag the three points of an envelope to shape it. The blue dots are the voices that are playing.
 
 ---
 
@@ -223,12 +243,12 @@ Connect any of the **13 modulation sources** to **25 modulation destinations**:
 `LFO 1`, `LFO 2`, `Amp Env`, `Filter Env`, `Mod Env`, `Random S&H`, `Velocity`, `Mod Wheel (CC 1)`, `Pitch Bend`, `Aftertouch`, `Key Track`, `MPE Slide`, `Audio In`.
 
 ### Working with the Matrix
-* The matrix has 16 slots on two pages (**1-8** and **9-16**).
-* **Drag a source onto a knob** to route it: it takes the first free slot at +25%.
+* All 16 slots are visible at once. In each slot, the blue mark shows what comes through now.
+* **Drag a source onto a knob** to route it: it takes the first free slot at +25%. Right-click the knob to change or remove it.
 * Each slot has a **response curve**: Linear, Exponential, Logarithmic, S-Curve or 8 Steps.
 
 ### Drawn Waves and Wavetables
-Press **DRAW** on an oscillator to draw its wave, or to load one. Audio files of up to 2048 samples are read as a single cycle; longer files as a wavetable with 2048 samples per frame (up to 64 frames). The **WAVE** knob morphs through the frames and can be modulated (`Osc 1 Wave`, `Osc 2 Wave`). Drawn waves are saved with projects and presets.
+Click the picture of an oscillator to draw its wave, or to load one. Audio files of up to 2048 samples are read as a single cycle; longer files as a wavetable with 2048 samples per frame (up to 64 frames). The **WAVE** knob morphs through the frames and can be modulated (`Osc 1 Wave`, `Osc 2 Wave`). Drawn waves are saved with projects and presets.
 
 ### MPE and Tuning
 * **MIDI > MPE Controller** gives every key its own bend, pressure (`Aftertouch`) and slide (`MPE Slide`). Set the bend range to match your controller; most use 48 semitones.
@@ -253,17 +273,19 @@ CrossMod includes a three-stage effects processor with **4 selectable routing or
 * `MOD > RVB > DLY` (Diffused Delays)
 * `RVB > DLY > MOD` (Shoegaze Reverb Chorus)
 
+The window shows the effects in the order that you choose. An effect whose `AMOUNT` is 0% is off and uses no CPU.
+
 ### 1. Modulation Effect
 * **Types**: **Chorus** (quadrature stereo delay), **Flanger** (high-feedback comb filter), **Phaser** (6-stage allpass ladder), **Ensemble** (multi-tap lush string machine chorus).
-* **Controls**: `RATE` ($0.05 - 15\text{ Hz}$), `DEPTH`, `FEEDBACK`, `MIX`.
+* **Controls**: `RATE` ($0.05 - 15\text{ Hz}$), `DEPTH`, `FEEDBACK`, `AMOUNT`.
 
 ### 2. Delay Effect
 * **Types**: **Tape Delay** (analog tape wow/flutter and pitch-glide inertia), **BBD Analog** (bucket-brigade warm dark roll-off), **Digital Delay** (glitch-free dual-tap crossfade), **Ping-Pong** (alternating stereo bounces).
-* **Controls**: `TIME` ($0.01 - 1.8\text{ s}$ or BPM Sync), `FEEDBACK`, `TONE` (lowpass damping), `MIX`.
+* **Controls**: `TIME` ($0.01 - 1.8\text{ s}$ or BPM Sync), `FEEDBACK`, `TONE` (lowpass damping), `AMOUNT`.
 
 ### 3. Reverb Effect
 * **Types**: **Plate Reverb** (bright, fast diffusion), **Room Reverb** (warm studio ambience), **Hall Reverb** (deep cinematic space with 40ms pre-delay).
-* **Controls**: `DECAY` ($0.1 - 10.0\text{ s}$), `DAMPING`, `TONE`, `MIX`.
+* **Controls**: `DECAY` ($0.1 - 10.0\text{ s}$), `DAMPING`, `TONE`, `AMOUNT`.
 
 ---
 
@@ -288,9 +310,9 @@ CrossMod includes 11 factory presets crafted by **mtyas**:
 
 ## 14. MIDI Learn & Hardware Controller Integration
 
-* **Right-Click Any Knob**: Select **"Learn MIDI CC"** from the context popup. Turn any knob or fader on your hardware MIDI keyboard to bind it instantly.
-* **Persistent Storage**: All custom MIDI CC mappings are automatically serialized into `C:\Users\matth\Documents\mtyas\CrossMod\midi_mappings.xml` and restored on startup.
-* **Unmap**: Right-click any mapped parameter and choose **"Clear MIDI Mapping"**.
+* **Right-click a knob** and choose **MIDI learn**, then move a knob or fader on your controller.
+* **Forget one** in the same menu, or under **MIDI** in the header, which lists all assignments.
+* Assignments are saved with the project. **MIDI > Use these for new projects** keeps them for new projects too.
 
 ---
 
@@ -364,4 +386,4 @@ CrossMod is part of the **MTYAS Audio Suite** and is designed to interface direc
 | `fxRoutingOrder` | FX Order | 0 to 3 | 0 (M-D-R) | Multi-FX stage order |
 
 ---
-*Manual compiled for CrossMod Synthesizer Release v1.2.0.*
+*Manual compiled for CrossMod Synthesizer Release v1.3.0.*

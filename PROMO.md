@@ -16,9 +16,9 @@ Here is a collection of punchy, engaging, and informative texts ready to share a
 > 🔹 7 Voice Topologies (including Daisy-Chain Ring, Acoustic Body Resonance, Root Driver & Chaotic Phase Diffuse)
 > 🔹 8-Voice Mono Unison with 12-semitone detuning
 > 🔹 Audio-Rate LFOs up to 2000 Hz with 1V/Oct keyboard pitch tracking
-> 🔹 Zero-delay 24dB resonant filter + 3rd Sub Osc + Studio Multi-FX rack + Vector CRT Lissajous scope!
+> 🔹 Zero-delay 24dB resonant filter + 3rd Sub Osc + Studio Multi-FX rack + a Lissajous scope you can drag!
 > 
-> 🆓 Available in VST3, CLAP & Standalone (Win 64-bit).
+> 🆓 Available in VST3, CLAP & Standalone (Windows, macOS & Linux).
 > 
 > 👉 Grab it now and twist some harmonics! #SynthFam #VSTplugins #MusicProduction #SoundDesign #AudioDev
 
@@ -30,7 +30,7 @@ Here is a collection of punchy, engaging, and informative texts ready to share a
 > 🌀 Feed Oscillator 1 into Oscillator 2 with Through-Zero FM.
 > 🎹 Play a chord in "Sympathetic All" mode to simulate the resonant soundboard of a grand piano.
 > 🔊 Track the resonant filter cutoff at exact 1V/Oct to use self-oscillation as a pure pitched tone.
-> 🎛️ Modulate anything with the 8-slot matrix and watch your waveforms dance in real-time Lissajous CRT glory.
+> 🎛️ Modulate anything with the 16-slot matrix and watch your waveforms dance in real-time Lissajous figures.
 > 
 > Built with 2x sub-sample oversampling and PolyBLEP anti-aliasing for pure, silky sound with zero aliasing clicks.
 > 
@@ -60,13 +60,13 @@ Here is a collection of punchy, engaging, and informative texts ready to share a
 >   6. *Root Driver* (Lowest root note drives upper chord harmonics)
 >   7. *Chaos Diffuse* (Non-linear chaotic phase differential matrix)
 > * **Zero-Delay Resonant Filter (TPT SVF)**: 24dB LP, 12dB LP, 12dB BP, 12dB HP. True self-oscillation with exact 1V/Oct 12-TET key tracking at `Track = 0.5`.
-> * **Audio-Rate LFOs & 8-Slot Matrix**: LFOs reaching $2000\text{ Hz}$ with key tracking capability, allowing LFOs to act as tuned 3rd/4th oscillators.
+> * **Audio-Rate LFOs & 16-Slot Matrix**: LFOs reaching $2000\text{ Hz}$ with key tracking capability, allowing LFOs to act as tuned 3rd/4th oscillators.
 > * **Studio Multi-FX Rack**: Reorderable Modulation (Chorus/Flanger/Phaser/Ensemble) $\to$ Delay (Tape/BBD/Digital/PingPong) $\to$ Reverb (Plate/Room/Hall).
-> * **Vector Lissajous CRT Scope**: Real-time 2D phase visualizer showing internal oscillator orbits and pre/post FX stereo diffusion.
+> * **Lissajous Scope**: Shows how the oscillators bend each other, or the stereo sound before and after the effects. Drag it to set both cross-modulation depths at once.
 > * **MIDI Learn & 11 Factory Presets**: Instant right-click hardware MIDI CC binding with persistent XML recall.
 > 
 > ### 📦 Download & Formats:
-> Available as **VST3**, **CLAP**, and **Standalone** for Windows 64-bit.
+> Available as **VST3**, **CLAP**, and **Standalone** for Windows, macOS and Linux.
 > 
 > Let me know what you think and feel free to share patches or feedback! 🎶
 
@@ -89,7 +89,7 @@ Here is a collection of punchy, engaging, and informative texts ready to share a
 > * **8-Voice Unison with 12-Semitone Detune**: Go from subtle lush chorusing to wild full-octave chord clusters.
 > * **Audio-Rate LFOs as Extra Oscillators**: LFOs go all the way up to 2000 Hz and can be 1V/Oct pitch-tracked via the mod matrix.
 > * **Isolated 3rd Sub Osc**: Clean sub-bass that stays punchy no matter how wild your main oscillators get.
-> * **CRT Lissajous Visualizer**: Pure 2D oscilloscope plotting the phase interaction between oscillators and stereo outputs.
+> * **Lissajous Scope**: Pure 2D oscilloscope plotting the phase interaction between oscillators and stereo outputs.
 > 
 > It's lightweight, anti-aliased with PolyBLEP, and completely free.
 > 
@@ -103,7 +103,7 @@ Here is a collection of punchy, engaging, and informative texts ready to share a
 🎛️ CrossMod Synthesizer Demo & Overview | Free VST3, CLAP & Standalone
 Created by mtyas
 
-CrossMod is an analog-inspired cross-modulation synthesizer built with JUCE 8. Featuring 5 bidirectional cross-mod modes, 7 voice topologies (including inter-voice ring mod and acoustic body modeling), an 8-voice mono unison mode, an isolated 3rd sub oscillator, audio-rate LFOs (up to 2000 Hz) with 1V/Oct key tracking, a zero-delay 24dB TPT SVF filter, a reorderable multi-effects rack, and a real-time vector CRT Lissajous scope.
+CrossMod is an analog-inspired cross-modulation synthesizer built with JUCE 8. Featuring 5 bidirectional cross-mod modes, 7 voice topologies (including inter-voice ring mod and acoustic body modeling), an 8-voice mono unison mode, an isolated 3rd sub oscillator, audio-rate LFOs (up to 2000 Hz) with 1V/Oct key tracking, a zero-delay 24dB TPT SVF filter, a reorderable multi-effects rack, and a real-time Lissajous scope.
 
 ⏱️ Timestamps:
 0:00 - Introduction & Interface Tour
@@ -113,9 +113,9 @@ CrossMod is an analog-inspired cross-modulation synthesizer built with JUCE 8. F
 6:00 - 8-Voice Mono Unison (12-Semitone Detune)
 7:20 - Resonant Filter Self-Oscillation & 1V/Oct Key Tracking
 8:45 - Audio-Rate LFOs as Tuned Oscillators
-10:10 - Studio Multi-FX Rack & CRT Lissajous Scope
+10:10 - Studio Multi-FX Rack & Lissajous Scope
 11:30 - Sound Design Recipe: Massive Bass & Space Bells
 
-📥 Formats: VST3, CLAP, Standalone (Win 64-bit)
+📥 Formats: VST3, CLAP, Standalone (Windows, macOS & Linux)
 Enjoying the synth? Leave a like and subscribe for more sound design tutorials!
 ```
