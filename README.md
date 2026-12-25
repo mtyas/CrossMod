@@ -2,7 +2,7 @@
 ### Developed by **mtyas** | VST3 • CLAP • AU • Standalone (Windows / macOS / Linux)
 
 [![Latest Release](https://img.shields.io/github/v/release/mtyas/CrossMod?color=brightgreen&label=Download%20Release%20v1.2.0)](https://github.com/mtyas/CrossMod/releases/latest)
-[![Presets](https://img.shields.io/badge/Presets-11%20Curated%20Factory-purple.svg)](docs/MANUAL.md#factory-presets)
+[![Presets](https://img.shields.io/badge/Presets-11%20Curated%20Factory-purple.svg)](MANUAL.md#13-preset-management--11-factory-presets)
 [![Format](https://img.shields.io/badge/Formats-VST3_%7C_CLAP_%7C_AU_%7C_Standalone-green.svg)](https://github.com/free-audio/clap)
 [![Tests](https://img.shields.io/badge/Tests-18%2F18%20Passing-brightgreen.svg)]()
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20My%20Work-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/mtyas)
@@ -13,7 +13,7 @@
 > - [📥 **Download Latest Binaries (Windows / macOS / Linux)**](https://github.com/mtyas/CrossMod/releases/latest)
 > - [📖 **Read User Manual & Tutorial**](MANUAL.md)
 > - [🎧 **Factory Presets Guide**](#-curated-factory-presets)
-> - [🎛️ **Studio Ecosystem Routing**](#-pairs-well-with-studio-ecosystem-synergy)
+> - [🎛️ **Studio Ecosystem Routing**](#️-pairs-well-with-studio-ecosystem--cross-routing)
 
 ---
 
@@ -23,7 +23,7 @@ From the ethereal, celestial chimes of **"Galactic Bell Matrix"** and the soarin
 
 Rather than relying on static wavetables or pre-recorded samples, CrossMod treats its oscillators and voice stages as dynamic, coupled physical and mathematical systems. Two high-resolution analog-modeled oscillators and a dedicated sub-oscillator feed an extensive cross-modulation matrix—unlocking linear FM, phase modulation, true through-zero FM (TZFM), amplitude modulation, ring modulation, and groundbreaking **inter-voice coupling** where active played notes modulate one another in real time.
 
-Paired with a self-oscillating 24dB ladder filter, reorderable studio effects, an authentic green phosphor **CRT Lissajous Vectorscope**, and an intuitive skeuomorphic hardware aesthetic, CrossMod delivers organic warmth, analog bite, and futuristic sound design instantly playable from your keyboard.
+Paired with a self-oscillating 24dB ladder filter, reorderable studio effects, a **Lissajous vectorscope** you can drag, and a calm window where every curve can be edited by hand, CrossMod delivers organic warmth, analog bite, and futuristic sound design instantly playable from your keyboard.
 
 ---
 
@@ -42,7 +42,7 @@ Paired with a self-oscillating 24dB ladder filter, reorderable studio effects, a
 
 | Lissajous Phase Vectorscope | Voice Coupling, Dual LFOs & Triple Envelopes |
 | :---: | :---: |
-| ![CRT Vectorscope](docs/images/crossmod_vectorscope.png) | ![Voice, LFOs & Envelopes](docs/images/crossmod_voice_lfo_envelopes.png) |
+| ![Vectorscope](docs/images/crossmod_vectorscope.png) | ![Voice, LFOs & Envelopes](docs/images/crossmod_voice_lfo_envelopes.png) |
 | *Shows how the oscillators bend each other, or the stereo sound before and after the effects. Drag it to set both cross-modulation depths at once.* | *7 voice coupling topologies, poly unison, an arpeggiator and 16-step modulator, dual tempo-synced audio-rate LFOs (up to 2 kHz), and dedicated Amp, Filter, and Mod ADSR envelopes. Drag an envelope's points to shape it; dots show where every playing voice is.* |
 
 | 16-Slot Live Modulation Matrix | Studio Multi-FX Section (Reorderable) |

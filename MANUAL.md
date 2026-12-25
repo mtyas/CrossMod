@@ -9,7 +9,7 @@
 3. [Signal Flow & Block Diagram](#3-signal-flow--block-diagram)
 4. [Oscillator Core, Waveforms & 3rd Sub Oscillator](#4-oscillator-core-waveforms--3rd-sub-oscillator)
 5. [Cross-Modulation Engine (5 Modes)](#5-cross-modulation-engine-5-modes)
-6. [Real-Time Lissajous CRT Oscilloscope](#6-real-time-lissajous-crt-oscilloscope)
+6. [Real-Time Lissajous Scope](#6-real-time-lissajous-scope)
 7. [Resonant Filter Section (VCF) & Exact 1V/Oct Key Tracking](#7-resonant-filter-section-vcf--exact-1voct-key-tracking)
 8. [VCA, Warmth Saturation & Stereo Imaging](#8-vca-warmth-saturation--stereo-imaging)
 9. [Voice Modes (7 Topologies) & Dual Independent Glide](#9-voice-modes-7-topologies--dual-independent-glide)
@@ -86,7 +86,7 @@ graph TD
     end
     
     VCA --> MasterSum["Master Stereo Bus & Pan"]
-    MasterSum --> Visualizer["CRT Vector Lissajous Scope (Pre-FX / Post-FX / X-Mod)"]
+    MasterSum --> Visualizer["Lissajous Scope (Pre-FX / Post-FX / X-Mod)"]
     MasterSum --> FXChain["Studio Multi-FX (Modulation -> Delay -> Reverb Reorderable)"]
     FXChain --> Out["Master Output & Peak VU Meters"]
 ```
@@ -136,10 +136,10 @@ CrossMod provides bidirectional modulation where Osc 1 can modulate Osc 2 and Os
 
 ---
 
-## 6. Real-Time Lissajous CRT Oscilloscope
+## 6. Real-Time Lissajous Scope
 
 <p align="center">
-  <img src="docs/images/crossmod_vectorscope.png" alt="CRT Lissajous Phase Vectorscope" width="45%">
+  <img src="docs/images/crossmod_vectorscope.png" alt="Lissajous scope" width="45%">
 </p>
 
 The scope sits above the two depth knobs. In its **MODEL** view you can drag it: sideways for `OSC 1 > 2`, up or down for `OSC 2 > 1`.
