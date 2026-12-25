@@ -1,7 +1,7 @@
 # 🎛️ CrossMod: Polyphonic Cross-Modulation Synthesizer
 ### Developed by **mtyas** | VST3 • CLAP • AU • Standalone (Windows / macOS / Linux)
 
-[![Latest Release](https://img.shields.io/github/v/release/mtyas/CrossMod?color=brightgreen&label=Download%20Release%20v1.2.0)](https://github.com/mtyas/CrossMod/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/mtyas/CrossMod?color=brightgreen&label=Download%20Release%20v1.3.0)](https://github.com/mtyas/CrossMod/releases/latest)
 [![Presets](https://img.shields.io/badge/Presets-11%20Curated%20Factory-purple.svg)](MANUAL.md#13-preset-management--11-factory-presets)
 [![Format](https://img.shields.io/badge/Formats-VST3_%7C_CLAP_%7C_AU_%7C_Standalone-green.svg)](https://github.com/free-audio/clap)
 [![Tests](https://img.shields.io/badge/Tests-18%2F18%20Passing-brightgreen.svg)]()
@@ -128,9 +128,9 @@ Pre-compiled production releases for Windows, macOS, and Linux are available fro
 
 | OS / Platform | Download Package | Included Formats | Architecture |
 | :--- | :--- | :--- | :--- |
-| **Windows** | [📥 **CrossMod-v1.2.0-Windows.zip**](https://github.com/mtyas/CrossMod/releases/download/v1.2.0/CrossMod-v1.2.0-Windows.zip) | VST3, CLAP, Standalone (`CrossMod.exe`) | x86_64 |
-| **macOS** | [📥 **CrossMod-v1.2.0-macOS-Universal.zip**](https://github.com/mtyas/CrossMod/releases/download/v1.2.0/CrossMod-v1.2.0-macOS-Universal.zip) | VST3, CLAP, AudioUnit (`.component`), Standalone (`CrossMod.app`) | Universal (Apple Silicon & Intel) |
-| **Linux** | [📥 **CrossMod-v1.2.0-Linux-x64.zip**](https://github.com/mtyas/CrossMod/releases/download/v1.2.0/CrossMod-v1.2.0-Linux-x64.zip) | VST3, CLAP, Standalone | x86_64 |
+| **Windows** | [📥 **CrossMod-v1.3.0-Windows.zip**](https://github.com/mtyas/CrossMod/releases/download/v1.3.0/CrossMod-v1.3.0-Windows.zip) | VST3, CLAP, Standalone (`CrossMod.exe`) | x86_64 |
+| **macOS** | [📥 **CrossMod-v1.3.0-macOS-Universal.zip**](https://github.com/mtyas/CrossMod/releases/download/v1.3.0/CrossMod-v1.3.0-macOS-Universal.zip) | VST3, CLAP, AudioUnit (`.component`), Standalone (`CrossMod.app`) | Universal (Apple Silicon & Intel) |
+| **Linux** | [📥 **CrossMod-v1.3.0-Linux-x64.zip**](https://github.com/mtyas/CrossMod/releases/download/v1.3.0/CrossMod-v1.3.0-Linux-x64.zip) | VST3, CLAP, Standalone | x86_64 |
 
 ### Standard Installation Directories:
 - **Windows**:
