@@ -180,6 +180,11 @@ jobs:
           fi
           gh release create "$GITHUB_REF_NAME" release/*.zip --verify-tag \
             --title "CrossMod $GITHUB_REF_NAME" --generate-notes --notes-file - <<NOTES
+          - **Nine filter models, four of which sing by themselves**, sub octaves, and key tracking up to 200%.
+          - **A new set of presets**, 63 with the eleven of version 1, in a browser with categories, search, favourites and the last ones used.
+          - Fixed: released notes that did not let go, and regular clicks in the tape and shimmer.
+          - Undo straight after a change takes back that change.
+
           The files are not signed with an Apple or Microsoft certificate.
           On macOS, run this once on the unzipped folder before copying the plugins:
           \`xattr -dr com.apple.quarantine ~/Downloads/CrossMod-$GITHUB_REF_NAME-macOS-Universal\`

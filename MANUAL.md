@@ -469,4 +469,4 @@ CrossMod is part of the **MTYAS Audio Suite** and is designed to interface direc
 | `fxRoutingOrder` | FX Order | 0 to 3 | 0 (M-D-R) | Multi-FX stage order |
 
 ---
-*Manual compiled for CrossMod Synthesizer Release v1.3.0.*
+*Manual compiled for CrossMod Synthesizer Release v1.4.0.*
