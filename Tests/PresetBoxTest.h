@@ -28,6 +28,9 @@ void testPresetBox(Check&& check)
         int loaded = 0;
         box.onChange = [&] { ++loaded; };
 
+        check(PresetBox::followMoved({ "Old/Warm Sub", "Pads/Warm Air", "Gone/Nothing" }, box.getEntries()) == juce::StringArray({ "Bass/Warm Sub", "Pads/Warm Air", "Gone/Nothing" }),
+              "presets that changed category keep their star");
+
         juce::Component* browser = nullptr;
         juce::TextEditor* search = nullptr;
         juce::ListBox *list = nullptr, *sections = nullptr;

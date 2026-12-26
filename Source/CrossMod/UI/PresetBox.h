@@ -93,6 +93,20 @@ public:
         writeLines(favouritesFile, keys);
     }
 
+    /** Presets that a new version of the plugin has put in another category keep their star, and their place among the last used */
+    static juce::StringArray followMoved(juce::StringArray keys, const juce::Array<Entry>& all)
+    {
+        for (auto& key : keys)
+            if (key.containsChar('/') && std::none_of(all.begin(), all.end(), [&](const Entry& e) { return e.key() == key; }))
+                for (const auto& e : all)
+                    if (key.endsWith("/" + e.name))
+                    {
+                        key = e.key();
+                        break;
+                    }
+        return keys;
+    }
+
     static bool isFavourite(const juce::StringArray& favourites, const Entry& e) { return favourites.contains(e.key()) || favourites.contains("/" + e.name); }
 
     juce::Array<Entry> getEntries()
@@ -212,13 +226,13 @@ private:
         };
         if (which == lastUsed())
         {
-            for (const auto& key : readLines(recentFile()))
+            for (const auto& key : followMoved(readLines(recentFile()), all))
                 for (const auto& e : all)
                     if (e.key() == key && matches(e))
                         shown.add(e);
             return shown;
         }
-        const auto favourites = which == starred() ? loadFavourites() : juce::StringArray();
+        const auto favourites = which == starred() ? followMoved(loadFavourites(), all) : juce::StringArray();
         for (const auto& e : all)
             if ((which == everything() || (which == starred() ? isFavourite(favourites, e) : which == own() ? isOwn && isOwn(e.id) : e.category == which)) && matches(e))
                 shown.add(e);
@@ -227,7 +241,7 @@ private:
 
     struct Browser : juce::Component, juce::ListBoxModel
     {
-        explicit Browser(PresetBox& b) : box(b), all(b.getEntries()), favourites(b.loadFavourites())
+        explicit Browser(PresetBox& b) : box(b), all(b.getEntries()), favourites(followMoved(b.loadFavourites(), all))
         {
             setComponentID("presetBrowser");
             const auto back = getBack();
