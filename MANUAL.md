@@ -16,7 +16,7 @@
 10. [Audio-Rate LFOs & ADSR Envelopes](#10-audio-rate-lfos--adsr-envelopes)
 11. [16-Slot Modulation Matrix & Tuned LFO Tracking](#11-16-slot-modulation-matrix--tuned-lfo-tracking)
 12. [Studio Multi-Effects Chain (Order Reconfigurable)](#12-studio-multi-effects-chain-order-reconfigurable)
-13. [Preset Management & 11 Factory Presets](#13-preset-management--11-factory-presets)
+13. [Presets](#13-presets)
 14. [MIDI Learn & Hardware Controller Integration](#14-midi-learn--hardware-controller-integration)
 15. [Sound Design Recipes & Pro Tips](#15-sound-design-recipes--pro-tips)
 16. [Complete Parameter & MIDI Specification](#16-complete-parameter--midi-specification)
@@ -72,7 +72,7 @@ graph TD
     subgraph "Per Voice (Up to 16 Voices)"
         VoiceMgr --> Osc1["Oscillator 1 (Left Panned)"]
         VoiceMgr --> Osc2["Oscillator 2 (Right Panned)"]
-        VoiceMgr --> SubOsc["3rd Sub Osc (-1 / -2 Oct, Center, Isolated)"]
+        VoiceMgr --> SubOsc["3rd Sub Osc (-2 to +2 Oct, Center, Isolated)"]
         
         Osc1 <-->|"PolyBLEP Cross-Mod (FM/PM/TZFM/AM/Ring)"| Osc2
         VoiceMgr -. "Inter-Voice Coupling" .-> Osc1
@@ -113,7 +113,7 @@ graph TD
 
 ### 3rd Sub Oscillator (Center Channel — Isolated Direct Path)
 * **Waveform**: Selectable between **Sine**, **Triangle**, **Saw**, and **Square**.
-* **Octave Range**: **-1 Octave** ($-12\text{ st}$) or **-2 Octaves** ($-24\text{ st}$) below Oscillator 1.
+* **Octave Range**: two octaves or one below Oscillator 1, the **same octave**, or **one or two above** it.
 * **Sub Level**: Dedicated sub volume control ($0.0 - 1.0$).
 * **Direct Path Isolation**: The Sub Oscillator feeds directly into the VCF pre-filter mix at center pan. It does **not** enter the cross-modulation loop, guaranteeing clean, undistorted sub-bass foundations under wild cross-modulation patches.
 
@@ -164,9 +164,14 @@ CrossMod features a zero-delay Topology-Preserving Transform (TPT) State Variabl
   * **Classic**: the state variable filter described above.
   * **Ladder**: four poles with feedback around all of them, for rounder basses and squelchier sweeps. All four types work.
   * **Notch**: removes the frequency at `CUTOFF`; more `RESONANCE` makes the hole narrower.
-  * **Comb**: a tuned echo. `CUTOFF` is its pitch and `RESONANCE` how long it rings. The two low-pass types damp it like a string, the band-pass type leaves it bright, and the high-pass type inverts it (hollow, an octave lower). Set `TRACK` to 0.50 to play it in tune.
+  * **Transistor**: a warm four-stage ladder. Every stage saturates, and part of the bass goes as the resonance rises.
+  * **Diode**: four stages that load each other. A gentler slope at first and a sharp, nasal resonance, for acid lines.
+  * **Cascade**: four clean stages that keep their bass. Its whistle is the purest and the loudest.
+  * **Screamer**: two stages with diodes in the feedback. Rough and loud, most of all with `DRIVE`.
+  * **Comb**: a tuned echo. `CUTOFF` is its pitch and `RESONANCE` how long it rings. The two low-pass types damp it like a string, the band-pass type leaves it bright, and the high-pass type inverts it (hollow, an octave lower). Set `TRACK` to 100% to play it in tune.
   * **Vowel**: `CUTOFF` moves through U, O, A, E and I, and `RESONANCE` makes them more pronounced.
-* **1V/Oct Key Tracking**: Setting `FILTER KEY TRACK` to `0.50` produces **exact 1V/Oct 12-TET tuning**. When resonance is raised to maximum ($0.99$), the filter self-oscillates as a pure sine-wave synthesizer tracked cleanly across the entire keyboard. Setting tracking to `1.0` doubles the response to 2V/Oct.
+* **Key tracking**: at `TRACK` **100%** the cutoff follows the keys exactly, an octave for an octave; 200% is twice as much. (Up to version 1.3 the same positions of the knob were written as 50% and 100%. Projects sound the same.)
+* **Self-oscillation**: **Transistor**, **Diode**, **Cascade** and **Screamer** whistle by themselves from about 88% resonance, in all four types and in tune with the cutoff to within a few cents. With `TRACK` at 100% and the oscillators down you can play the filter like an oscillator. **Ladder** whistles softly from about 95%. **Classic** only rings.
 * **Analog Drive**: Soft-saturates the filter core using $C^2$-continuous hyperbolic tangent curves, imparting vintage warmth and harmonic density.
 * **Envelope Amount**: Bipolar modulation ($\pm 5\text{ octaves}$) driven by the dedicated Filter ADSR envelope.
 
@@ -196,6 +201,8 @@ The **VOICE & GLIDE** section unifies voice management into a single dropdown:
 5. **Sympathetic All**: Acoustic soundboard body modeling. Computes the composite vibration of all held keys and feeds resonant formant modulation into all voices, sounding like an acoustic grand piano body.
 6. **Root Driver**: The lowest held pitch acts as master carrier driver, heavily modulating upper harmonic chords ($v_{\text{root}} \times 2.2$), while upper voices feed 2nd-harmonic shimmer back to the root.
 7. **Chaos Diffuse**: Non-linear chaotic phase differential network ($\tanh(2.5 \cdot \Delta v) + 0.35 \cdot \sin(6.28 \cdot v) - 0.2 \cdot v^3$), producing evolving generative textures and analog phase distortion.
+
+In modes 4 to 7 a released note lets go of the others as it fades: the ring closes behind it, or the next lowest note takes over as the root, without a jump at the end of its release.
 
 * **Dual Independent Glide (Glide 1 & Glide 2)**: Set separate portamento glide times for Oscillator 1 and Oscillator 2 ($0.00\text{ s} - 2.50\text{ s}$). Polyphonic glide works across all poly modes!
 * **Unison**: In the poly modes, `UNISON` gives every note up to 4 voices. `DETUNE` sets how far apart they are and `SPREAD` how wide they sit. They share the 16 voices, so 4 voices per note leaves 4 notes at once.
@@ -289,22 +296,98 @@ The window shows the effects in the order that you choose. An effect whose `AMOU
 
 ---
 
-## 13. Preset Management & 11 Factory Presets
+## 13. Presets
 
-Click the preset name to open the list. Type to search in the names; click a star to mark a favourite, and **Favourites** to see only those. A click or the up and down keys load a preset while the list stays open, so you can try one after the other. Return, a double-click, Escape or a click outside close it.
+Click the preset name to open the browser.
 
-CrossMod includes 11 factory presets crafted by **mtyas**:
-1. **`01 - Init Dual Sine`**: Clean benchmark dual sine sound with subtle saturation.
-2. **`02 - Deep Cross Bass`**: Punchy sub-bass with gentle 1->2 cross modulation.
-3. **`03 - Galactic Bell Matrix`**: Shimmering crystalline bells using Phase Modulation.
-4. **`04 - Inter-Voice Shimmer (X-Voice)`**: Sympathetic All polyphonic body resonance.
-5. **`05 - Coupled Harmonic String (X-Voice)`**: Root Driver harmonic physical model.
-6. **`06 - Cybernetic Lead`**: Aggressive Through-Zero FM mono lead.
-7. **`07 - Lush Vintage Brass`**: Rich 8-voice Mono Unison brass stack.
-8. **`08 - Alien Ring Mod Poly (X-Voice)`**: Cyclic Ring polyphonic inter-voice beating.
-9. **`09 - BigBass`**: Heavy, earth-shaking sub-bass reinforced by the 3rd Sub Oscillator.
-10. **`10 - Sick Robot`**: Gritty robotic formant growl with audio-rate LFO filter modulation.
-11. **`11 - Unstable keys`**: Atmospheric generative keys using Chaos Diffuse polyphony.
+* **On the left** are the categories, with **All presets**, **Favourites**, **Last used** and **Your presets** above them. The numbers say how many presets match.
+* **Type** to search in names, categories and descriptions.
+* **Click a star** to mark a favourite.
+* **A click, or the up and down keys**, load a preset while the browser stays open, so you can try one after the other. Return, a double-click, Escape or a click outside close it.
+* **Random** loads any of the presets shown. The **<** and **>** buttons in the header stay within what the browser shows too: choose Favourites, for example, and they go through your favourites only.
+* **SAVE** asks for a name and a category. Choose one or type a new one: categories are folders inside `Documents/mtyas/CrossMod/Presets`, where you can also sort your files by hand.
+* **Right-click one of your own presets** to rename or delete it. Deleted presets go to the bin.
+
+CrossMod has 63 presets. The mod wheel does something in nearly all of the new ones; what the preset is about is written at the bottom of the browser. The eleven presets of version 1 are still there, unchanged, in a category of their own. Projects keep their own settings whatever happens to the presets.
+
+**Start here**
+
+* **Init**: Two plain sines, one on each side: a place to start from.
+
+**Bass**
+
+* **Rubber Transistor**: Transistor filter, two saws. Mod wheel opens it.
+* **Acid Diode**: Diode filter at the edge of whistling, sliding steps. Mod wheel adds bite.
+* **Deep Phase**: Phase modulation between two sines: solid and round. Mod wheel adds growl.
+* **Growler**: Screamer filter moved by a synced LFO. Mod wheel changes how far.
+* **Square Root**: Two squares and a sub at unison, clean cascade filter.
+* **Slap FM**: A short FM knock on every note. Velocity makes it harder.
+* **Comb Pluck Bass**: The comb filter as a string. The cutoff is its tuning.
+
+**Lead**
+
+* **Whistling Cascade**: No oscillators at all: the filter whistles, in tune, and you play it.
+* **Hard Screamer**: Two saws into the rough filter. Mod wheel adds cross modulation.
+* **Sync-ish Zero**: Through-zero FM sweeps like a hard sync lead.
+* **Glass Flute**: Soft triangle, breathing filter. Aftertouch or the wheel for vibrato.
+* **Wide Unison**: Eight stacked voices. Mod wheel closes the filter.
+* **Table Slider**: A drawn wave scanned by the mod envelope. The wheel sets where it starts.
+* **Diode Talker**: A talking lead: diode band-pass moved by the envelope and the wheel.
+
+**Pad**
+
+* **Sympathetic Choir**: Every note bends the others through the filter. Play chords.
+* **Slow Glacier**: Four voices to a note, drifting very slowly.
+* **Vowel Clouds**: The vowel filter wanders from U to I.
+* **Notched Dawn**: A deep notch drifts through a bright chord.
+* **Root Tide**: The lowest note plays the others. Change the bass to change the chord.
+* **Octave Halo**: The sub oscillator plays two octaves up, like a faint organ.
+* **Morphing Tables**: Two drawn waves morph against each other. The wheel pushes them further.
+* **Dark Engine**: Low, dense and slightly alarming. The wheel lets the filter whistle.
+
+**Keys**
+
+* **Tine Piano**: Phase modulated tines. Play harder for more bark.
+* **Clav Comb**: A comb filter gives the strings, velocity the brightness.
+* **Pipe Dream**: A small organ: unison, octave and two octaves.
+* **Electric Harpsi**: Bright plucked saws, an octave apart.
+* **Felt Hammer**: Soft, muffled and close. Velocity opens it.
+* **Ring Toy**: A broken toy piano: ring modulation set by the note.
+
+**Pluck and bell**
+
+* **Galactic Bells**: Bells from ring modulation, wide and long.
+* **Ping!**: The filter alone, struck by its envelope. The keys tune it.
+* **Karplus Garden**: Plucked comb strings in a bright room. Try chords.
+* **Diode Marimba**: A short woody knock with a nasal edge.
+* **Frozen Harp**: An arpeggio of thin glass, three octaves.
+* **Zero Gravity Bell**: Through-zero FM, metallic at first and pure at the end.
+
+**Brass and strings**
+
+* **Lush Phase Brass**: Two phase modulated oscillators swell like a brass section.
+* **Diode Horns**: A sharper, narrower section, for stabs.
+* **Coupled Strings**: Each string bows the next. Hold a chord and let go of one note.
+* **Solo Bow**: One player. The wheel presses the bow harder.
+
+**Rhythm**
+
+* **Acid Runner**: Diode arpeggio with an accent pattern.
+* **Gated Choir**: A held chord, chopped by the step modulator.
+* **Stepping Stones**: Steps play a tune on the pitch of oscillator 2.
+* **Random Machine**: Sample and hold on a whistling filter.
+* **Pumping Saws**: Four-on-the-floor breathing, in time with the song.
+* **Chord Stabber**: One chord per beat: the arpeggiator plays all keys at once.
+
+**Texture and effect**
+
+* **Alien Parliament**: Chaotic coupling: every chord argues.
+* **Sick Robot II**: An audio-rate LFO on a nasal diode filter.
+* **Radio Between Stations**: Two whistles beat against each other in the noise of FM.
+* **Falling Apart**: Pitch, filter and pan drop away while you hold the key.
+* **Submarine**: Slow pings in deep water.
+* **Tape Heart**: A detuned, fluttering memory. The wheel makes it worse.
+* **Vowel Machine**: Speaks in steps, a syllable to every eighth.
 
 ---
 
@@ -370,12 +453,12 @@ CrossMod is part of the **MTYAS Audio Suite** and is designed to interface direc
 | `crossMod1to2` | 1 -> 2 Depth | 0.0 to 1.0 | 0.0 | Modulation Osc 1 into Osc 2 |
 | `crossMod2to1` | 2 -> 1 Depth | 0.0 to 1.0 | 0.0 | Modulation Osc 2 into Osc 1 |
 | `subOscWaveform` | Sub Wave | 0 to 3 | 0 (Sine) | Sine, Tri, Saw, Square |
-| `subOscOctave` | Sub Octave | 0 to 1 | 0 (-1 Oct) | -1 Octave or -2 Octaves |
+| `subOscOctave` | Sub Octave | 5 choices | -1 Octave | -1, -2, same, +1 or +2 octaves |
 | `subOscLevel` | Sub Level | 0.0 to 1.0 | 0.0 | Volume of isolated 3rd Sub Osc |
 | `filterCutoff` | Cutoff | 20 to 20000 Hz | 15000 Hz | Filter Cutoff Frequency |
 | `filterResonance` | Resonance | 0.0 to 1.0 | 0.1 | Filter Q / Self-oscillation |
-| `filterKeyTrack` | Key Track | 0.0 to 1.0 | 0.2 (0.5=1V/Oct) | Keyboard Cutoff Tracking |
-| `filterModel` | Filter Model | 0 to 4 | 0 (Classic) | Classic, Ladder, Notch, Comb, Vowel |
+| `filterKeyTrack` | Key Track | 0% to 200% | 100% (in tune) | How much the cutoff follows the keys |
+| `filterModel` | Filter Model | 9 choices | Classic | Classic, Ladder, Transistor, Diode, Cascade, Screamer, Notch, Comb, Vowel |
 | `unisonVoices` | Unison | 1 to 4 | 1 | Voices per note in the poly modes |
 | `unisonDetune` | Detune | 0 to 100 ct | 12 ct | Distance of the outer unison voices |
 | `unisonWidth` | Spread | 0.0 to 1.0 | 0.6 | Stereo width of the unison voices |

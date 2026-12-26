@@ -115,7 +115,6 @@ private:
     ABCompare abCompare { *this, { "MidiMappings" } };
     juce::MidiKeyboardState keyboardState;
     CrossModEngine engine;
-    std::vector<PresetData> factoryPresets;
     int currentProgramIndex = 0;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(CrossModProcessor)
