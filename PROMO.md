@@ -59,7 +59,7 @@ Here is a collection of punchy, engaging, and informative texts ready to share a
 >   5. *Sympathetic All* (Acoustic body soundboard simulation)
 >   6. *Root Driver* (Lowest root note drives upper chord harmonics)
 >   7. *Chaos Diffuse* (Non-linear chaotic phase differential matrix)
-> * **Zero-Delay Resonant Filter (TPT SVF)**: 24dB LP, 12dB LP, 12dB BP, 12dB HP. True self-oscillation with exact 1V/Oct 12-TET key tracking at `Track = 0.5`.
+> * **Zero-Delay Resonant Filter (TPT SVF)**: 24dB LP, 12dB LP, 12dB BP, 12dB HP. True self-oscillation with exact 1V/Oct 12-TET key tracking at `TRACK` 100%.
 > * **Audio-Rate LFOs & 16-Slot Matrix**: LFOs reaching $2000\text{ Hz}$ with key tracking capability, allowing LFOs to act as tuned 3rd/4th oscillators.
 > * **Studio Multi-FX Rack**: Reorderable Modulation (Chorus/Flanger/Phaser/Ensemble) $\to$ Delay (Tape/BBD/Digital/PingPong) $\to$ Reverb (Plate/Room/Hall).
 > * **Lissajous Scope**: Shows how the oscillators bend each other, or the stereo sound before and after the effects. Drag it to set both cross-modulation depths at once.

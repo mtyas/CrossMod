@@ -1,8 +1,8 @@
 # 🎛️ CrossMod: Polyphonic Cross-Modulation Synthesizer
 ### Developed by **mtyas** | VST3 • CLAP • AU • Standalone (Windows / macOS / Linux)
 
-[![Latest Release](https://img.shields.io/github/v/release/mtyas/CrossMod?color=brightgreen&label=Download%20Release%20v1.3.0)](https://github.com/mtyas/CrossMod/releases/latest)
-[![Presets](https://img.shields.io/badge/Presets-11%20Curated%20Factory-purple.svg)](MANUAL.md#13-preset-management--11-factory-presets)
+[![Latest Release](https://img.shields.io/github/v/release/mtyas/CrossMod?color=brightgreen&label=Download%20Release%20v1.4.0)](https://github.com/mtyas/CrossMod/releases/latest)
+[![Presets](https://img.shields.io/badge/Presets-63-purple.svg)](MANUAL.md#13-presets)
 [![Format](https://img.shields.io/badge/Formats-VST3_%7C_CLAP_%7C_AU_%7C_Standalone-green.svg)](https://github.com/free-audio/clap)
 [![Tests](https://img.shields.io/badge/Tests-18%2F18%20Passing-brightgreen.svg)]()
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20My%20Work-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/mtyas)
@@ -23,7 +23,7 @@ From the ethereal, celestial chimes of **"Galactic Bell Matrix"** and the soarin
 
 Rather than relying on static wavetables or pre-recorded samples, CrossMod treats its oscillators and voice stages as dynamic, coupled physical and mathematical systems. Two high-resolution analog-modeled oscillators and a dedicated sub-oscillator feed an extensive cross-modulation matrix—unlocking linear FM, phase modulation, true through-zero FM (TZFM), amplitude modulation, ring modulation, and groundbreaking **inter-voice coupling** where active played notes modulate one another in real time.
 
-Paired with a self-oscillating 24dB ladder filter, reorderable studio effects, a **Lissajous vectorscope** you can drag, and a calm window where every curve can be edited by hand, CrossMod delivers organic warmth, analog bite, and futuristic sound design instantly playable from your keyboard.
+Paired with nine filter models, four of which sing by themselves, reorderable studio effects, a **Lissajous vectorscope** you can drag, and a calm window where every curve can be edited by hand, CrossMod delivers organic warmth, analog bite, and futuristic sound design instantly playable from your keyboard.
 
 ---
 
@@ -38,7 +38,7 @@ Paired with a self-oscillating 24dB ladder filter, reorderable studio effects, a
 | Dual PolyBLEP Oscillators & Cross-Mod Core | Resonant VCF & Master VCA |
 | :---: | :---: |
 | ![Oscillators & Cross-Mod](docs/images/crossmod_oscillators_crossmod.png) | ![Resonant VCF & VCA](docs/images/crossmod_filter_vca.png) |
-| *Pristine anti-aliased Sine, Tri, Saw, Square oscillators, isolated Sub-Oscillator, and bidirectional LinFM / TZFM / PM / AM / RingMod.* | *A filter curve you can drag, and that shows the modulation live. Classic, ladder, notch, comb and vowel filters with exact 1V/Oct tracking, $C^2$ soft saturation, and master warmth leveling.* |
+| *Pristine anti-aliased Sine, Tri, Saw, Square oscillators, isolated Sub-Oscillator, and bidirectional LinFM / TZFM / PM / AM / RingMod.* | *A filter curve you can drag, and that shows the modulation live. Nine filter models: classic, ladder, transistor, diode, cascade, screamer, notch, comb and vowel. Four of them whistle by themselves, in tune with the keys. $C^2$ soft saturation, and master warmth leveling.* |
 
 | Lissajous Phase Vectorscope | Voice Coupling, Dual LFOs & Triple Envelopes |
 | :---: | :---: |
@@ -106,19 +106,7 @@ CrossMod is part of the **MTYAS Audio Suite**—a collection of specialized tool
 
 ## 🎹 Curated Factory Presets
 
-CrossMod includes 11 handcrafted factory presets highlighting its tonal breadth:
-
-1. **`01 - Init Dual Sine`**: Pure starting template with dual sines and clean modulation paths.
-2. **`02 - Deep Cross Bass`**: Sub-heavy foundation with LinFM bite and responsive 24dB ladder lowpass filter.
-3. **`03 - Galactic Bell Matrix`**: Shimmering, crystalline FM bell texture utilizing through-zero FM and subtle ping-pong delay.
-4. **`04 - Inter-Voice Shimmer (X-Voice)`**: Evolving polyphonic pad where played voices acoustically cross-modulate each other's pitch and timbre.
-5. **`05 - Coupled Harmonic String (X-Voice)`**: Acoustic soundboard simulation with sympathetic string resonance across active notes.
-6. **`06 - Cybernetic Lead`**: Aggressive, biting sync lead with audio-rate LFO filter sweeps and fast pitch glide.
-7. **`07 - Lush Vintage Brass`**: Warm, expansive 80s analog brass with multi-voice detune and subtle chorusing.
-8. **`08 - Alien Ring Mod Poly (X-Voice)`**: Inharmonic metallic textures modulated across active voice rings.
-9. **`09 - BigBass`**: Heavy, focused modern club bass with isolated Sub-Oscillator low-end lock.
-10. **`10 - Sick Robot`**: Sci-fi vocalic talkbox timbre utilizing audio-rate through-zero cross-modulation.
-11. **`11 - Unstable keys`**: Nostalgic lo-fi keys with tape flutter delay and chaotic voice phase drift.
+CrossMod has 63 presets in a browser with categories, search, favourites and the last ones used: bass (7), lead (7), pad (8), keys (6), pluck and bell (6), brass and strings (4), rhythm (6), texture and effect (7). The eleven presets of version 1 are still there too. The [manual](MANUAL.md#13-presets) describes each one.
 
 ---
 
@@ -128,9 +116,9 @@ Pre-compiled production releases for Windows, macOS, and Linux are available fro
 
 | OS / Platform | Download Package | Included Formats | Architecture |
 | :--- | :--- | :--- | :--- |
-| **Windows** | [📥 **CrossMod-v1.3.0-Windows.zip**](https://github.com/mtyas/CrossMod/releases/download/v1.3.0/CrossMod-v1.3.0-Windows.zip) | VST3, CLAP, Standalone (`CrossMod.exe`) | x86_64 |
-| **macOS** | [📥 **CrossMod-v1.3.0-macOS-Universal.zip**](https://github.com/mtyas/CrossMod/releases/download/v1.3.0/CrossMod-v1.3.0-macOS-Universal.zip) | VST3, CLAP, AudioUnit (`.component`), Standalone (`CrossMod.app`) | Universal (Apple Silicon & Intel) |
-| **Linux** | [📥 **CrossMod-v1.3.0-Linux-x64.zip**](https://github.com/mtyas/CrossMod/releases/download/v1.3.0/CrossMod-v1.3.0-Linux-x64.zip) | VST3, CLAP, Standalone | x86_64 |
+| **Windows** | [📥 **CrossMod-v1.4.0-Windows.zip**](https://github.com/mtyas/CrossMod/releases/download/v1.4.0/CrossMod-v1.4.0-Windows.zip) | VST3, CLAP, Standalone (`CrossMod.exe`) | x86_64 |
+| **macOS** | [📥 **CrossMod-v1.4.0-macOS-Universal.zip**](https://github.com/mtyas/CrossMod/releases/download/v1.4.0/CrossMod-v1.4.0-macOS-Universal.zip) | VST3, CLAP, AudioUnit (`.component`), Standalone (`CrossMod.app`) | Universal (Apple Silicon & Intel) |
+| **Linux** | [📥 **CrossMod-v1.4.0-Linux-x64.zip**](https://github.com/mtyas/CrossMod/releases/download/v1.4.0/CrossMod-v1.4.0-Linux-x64.zip) | VST3, CLAP, Standalone | x86_64 |
 
 ### Standard Installation Directories:
 - **Windows**:
